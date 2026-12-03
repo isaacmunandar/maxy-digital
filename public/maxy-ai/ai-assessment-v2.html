@@ -536,12 +536,13 @@ fbq('track', 'PageView');
 src="https://www.facebook.com/tr?id=1254121909109146&ev=PageView&noscript=1"
 /></noscript>
 <!-- End Meta Pixel Code -->
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5J2WGGN3"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-5J2WGGN3');</script>
+<!-- End Google Tag Manager -->
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=AW-16653050746"></script>
 <script>
@@ -1330,18 +1331,19 @@ window.MAXY_LEAD={sheetUrl:'https://script.google.com/macros/s/AKfycbzndl7pS5SpY
   var C=window.MAXY_LEAD;
   window.maxyLeadSubmit=function(e,form){
     e.preventDefault();
-    if(form.dataset.busy)return false;
+    if(form.dataset.busy){e.stopPropagation();return false;}
     var fd=new FormData(form);
-    if(fd.get('website'))return false;
+    if(fd.get('website')){e.stopPropagation();return false;}
     var v=function(k){return String(fd.get(k)||'').trim()};
     var note=form.querySelector('.form-note'),btn=form.querySelector('button[type=submit]');
     var msg='Halo MAXY, saya '+v('nama')+(v('jabatan')?' ('+v('jabatan')+')':'')+' dari '+v('perusahaan')+'. Saya tertarik dengan AI Transformation Assessment untuk '+C.segment+'.'+(v('proses')?' Proses yang ingin dipercepat: '+v('proses')+'.':'');
     var url='https://wa.me/'+C.wa+'?text='+encodeURIComponent(msg);
     form.dataset.busy='1';
     if(window.fbq)fbq('track','Lead',{content_name:C.page,lead_type:'form'});
+    (window.dataLayer=window.dataLayer||[]).push({event:'lead',lead_type:'form',lead_page:C.page});
     if(btn)btn.disabled=true;
     if(note)note.textContent='Data tersimpan. Membuka WhatsApp...';
-    var done=false,go=function(){if(!done){done=true;window.location.href=url}};
+    var done=false,go=function(){if(!done){done=true;setTimeout(function(){window.location.href=url},300)}};
     if(!C.sheetUrl){go();return false}
     var body=new URLSearchParams();
     fd.forEach(function(val,k){if(k!=='website')body.append(k,val)});
@@ -1356,7 +1358,10 @@ window.MAXY_LEAD={sheetUrl:'https://script.google.com/macros/s/AKfycbzndl7pS5SpY
   };
   document.addEventListener('click',function(ev){
     var a=ev.target.closest&&ev.target.closest('a[href*="wa.me"]');
-    if(a&&window.fbq)fbq('track','Lead',{content_name:C.page,lead_type:'whatsapp'});
+    if(a){
+      if(window.fbq)fbq('track','Lead',{content_name:C.page,lead_type:'whatsapp'});
+      (window.dataLayer=window.dataLayer||[]).push({event:'lead',lead_type:'whatsapp',lead_page:C.page});
+    }
   });
   window.addEventListener('pageshow',function(ev){
     if(!ev.persisted)return;

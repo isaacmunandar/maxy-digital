@@ -137,6 +137,13 @@ async function handleSubmit() {
       method: 'POST',
       body: { ...form },
     });
+    if (typeof window !== 'undefined') {
+      if (typeof window.fbq === 'function') {
+        window.fbq('track', 'Lead', { content_name: 'contact', lead_type: 'form' });
+      }
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ event: 'lead', lead_type: 'contact', lead_page: 'contact' });
+    }
     submitted.value = true;
     form.name = '';
     form.email = '';
