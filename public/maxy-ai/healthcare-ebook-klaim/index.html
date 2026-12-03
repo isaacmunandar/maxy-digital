@@ -1,562 +1,1702 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<script>document.documentElement.classList.add('js')</script>
-<title>Panduan Gratis: Klaim Pending = Cashflow Sekarat | MAXY AI</title>
-<meta name="description" content="Panduan gratis 37 halaman untuk pimpinan RS: di mana klaim BPJS dan asuransi tersangkut, apa yang sudah dicoba RS lain, dan berapa yang bisa dihemat dengan AI, tanpa ganti SIMRS.">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Panduan Gratis: Klaim Pending = Cashflow Sekarat">
-<meta property="og:description" content="Di mana klaim BPJS dan asuransi Anda tersangkut, apa yang sudah dicoba RS lain, dan berapa waktu serta biaya yang bisa dihemat dengan bantuan AI.">
-<link rel="canonical" href="https://www.maxy.asia/maxy-ai/healthcare-ebook-klaim">
-<meta property="og:url" content="https://www.maxy.asia/maxy-ai/healthcare-ebook-klaim">
-<meta property="og:site_name" content="MAXY AI">
-<meta property="og:locale" content="id_ID">
-<meta property="og:image" content="https://www.maxy.asia/maxy-ai/media/og-ebook-klaim.jpg?v=3">
-<meta property="og:image:secure_url" content="https://www.maxy.asia/maxy-ai/media/og-ebook-klaim.jpg?v=3">
-<meta property="og:image:type" content="image/jpeg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Panduan gratis Klaim Pending = Cashflow Sekarat dari MAXY AI">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://www.maxy.asia/maxy-ai/media/og-ebook-klaim.jpg?v=3">
-<link rel="preload" href="media/ebook-mockup-stand.webp?v=3" as="image" type="image/webp">
-<link rel="preload" href="media/fonts/Garet-Book.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="media/fonts/Agrandir-TextBold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="icon" type="image/png" href="media/favicon.png">
-<link rel="apple-touch-icon" href="media/apple-touch-icon.png">
-<meta name="theme-color" content="#232e64">
-<style>
-@font-face{font-family:'Garet';src:url('media/fonts/Garet-Book.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:'Garet';src:url('media/fonts/Garet-Heavy.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
-@font-face{font-family:'Agrandir';src:url('media/fonts/Agrandir-Regular.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:'Agrandir';src:url('media/fonts/Agrandir-TextBold.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
-:root{
-  --navy:#232e64;--navy-2:#2e3b7d;--space:#1a2250;--space-2:#0f1438;--mid:#3b4a8f;
-  --orange:#fbb041;--orange-2:#e99a22;
-  --ink:#1a1a1a;--muted:#4b5563;--muted-2:#6b7280;--line:#e5e7eb;
-  --grey:#f5f7f9;--grey-2:#f1f3f5;--p-navy:#e8eaf2;--p-orange:#fdf0d9;
-  --r-card:28px;--r-box:36px;--r-pill:999px;--r-input:12px;
-  --head:'Agrandir',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
-  --sans:'Garet',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
-  --ease:cubic-bezier(.2,.7,.2,1);
-}
-*{box-sizing:border-box;margin:0;padding:0}
-[hidden]{display:none !important}
-html{scroll-behavior:smooth;scroll-padding-top:88px}
-body{font-family:var(--sans);color:var(--ink);background:#fff;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;overflow-x:hidden}
-a{color:inherit;text-decoration:none}
-img{max-width:100%}
-.container{width:min(1200px,92%);margin:0 auto}
-h1,h2,h3{text-wrap:balance}
-p,li{text-wrap:pretty}
-h2{font-family:var(--head);font-size:clamp(28px,3.2vw,40px);line-height:1.15;font-weight:700;letter-spacing:-.015em;margin-bottom:14px}
-h3{font-family:var(--head);font-size:21px;line-height:1.25;font-weight:700;margin-bottom:8px}
-.lead{font-size:clamp(16px,1.4vw,18px);color:var(--muted);max-width:640px}
-section{padding:80px 0}
-::selection{background:#ffe2b0;color:var(--ink)}
-:focus-visible{outline:3px solid var(--navy);outline-offset:3px;border-radius:10px}
-.sitebar :focus-visible,.hero :focus-visible,.final-box :focus-visible{outline-color:var(--orange)}
-.final-box .fcard :focus-visible{outline-color:var(--navy)}
-.head{margin-bottom:36px}
-.head.center{text-align:center}.head.center h2,.head.center .lead{margin-left:auto;margin-right:auto}
-/* buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;border-radius:var(--r-pill);font-weight:700;font-size:16px;border:2px solid transparent;cursor:pointer;font-family:inherit;transition:transform .18s var(--ease),background-color .18s,box-shadow .18s}
-.btn:hover{transform:translateY(-1px)}.btn:active{transform:scale(.98)}
-.btn:disabled{opacity:.7;cursor:wait;transform:none}
-.btn-primary{background:var(--orange);color:var(--navy)}
-.btn-primary:hover{background:var(--orange-2);box-shadow:0 10px 24px rgba(251,176,65,.45)}
-/* header */
-.sitebar{position:sticky;top:0;z-index:50;background:rgba(35,46,100,.95);backdrop-filter:saturate(160%) blur(12px);border-bottom:1px solid rgba(255,255,255,.06)}
-.sitebar .container{display:flex;align-items:center;justify-content:center;height:72px}
-.sitebar img{display:block;height:46px;width:auto}
-/* hero: copy left, form right */
-.hero{position:relative;overflow:hidden;color:#fff;padding:48px 0 64px;background:radial-gradient(circle at 78% 30%,rgba(70,86,170,.55),transparent 48%),radial-gradient(circle at 8% 95%,rgba(251,176,65,.12),transparent 42%),linear-gradient(135deg,var(--navy),var(--space-2) 70%)}
-.hero .stars{position:absolute;inset:0;pointer-events:none;opacity:.5;background-image:radial-gradient(1px 1px at 12% 18%,#fff,transparent),radial-gradient(1px 1px at 28% 62%,#fff,transparent),radial-gradient(1px 1px at 44% 30%,#ffe9c4,transparent),radial-gradient(1px 1px at 58% 82%,#fff,transparent),radial-gradient(1px 1px at 66% 12%,#ffe9c4,transparent),radial-gradient(1px 1px at 82% 44%,#fff,transparent),radial-gradient(1px 1px at 92% 74%,#fff,transparent),radial-gradient(1px 1px at 6% 86%,#ffe9c4,transparent),radial-gradient(1px 1px at 36% 8%,#fff,transparent)}
-.hero .glow{position:absolute;border-radius:50%;pointer-events:none}
-.hero .g1{width:640px;height:640px;left:-180px;top:-160px;background:radial-gradient(circle,rgba(86,104,200,.5),transparent 66%);animation:drift1 18s ease-in-out infinite alternate}
-.hero .g2{width:560px;height:560px;right:-120px;bottom:-220px;background:radial-gradient(circle,rgba(251,176,65,.22),transparent 66%);animation:drift2 22s ease-in-out infinite alternate}
-@keyframes drift1{to{transform:translate(200px,110px) scale(1.12)}}
-@keyframes drift2{to{transform:translate(-220px,-80px) scale(1.18)}}
-.hero .arc{position:absolute;left:-10%;right:-30%;bottom:-320px;height:520px;border-radius:50% 50% 0 0/60% 60% 0 0;background:radial-gradient(ellipse at 50% 0,rgba(251,176,65,.14),rgba(10,14,26,0) 70%);border-top:1px solid rgba(251,176,65,.5);pointer-events:none}
-.hero .container{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
-.hero .container>*{min-width:0}
-.hero h1{font-family:var(--head);font-weight:700;font-size:clamp(30px,4vw,54px);line-height:1.1;letter-spacing:-.01em;text-transform:uppercase;margin-bottom:22px}
-.hero h1 .hl{position:relative;display:inline-block;line-height:1;padding:.14em .2em .06em;margin-top:.06em}
-.hero h1 .hl::before{content:"";position:absolute;inset:0;border-radius:14px;background:var(--orange);transform-origin:0 50%;animation:hl .8s var(--ease) .9s both}
-.hero h1 .hl span{position:relative;color:#fff;animation:hlText .01s linear 1.25s both}
-@keyframes hl{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-@keyframes hlText{to{color:var(--navy)}}
-.hero .sub{font-size:clamp(17px,1.5vw,19px);color:rgba(255,255,255,.9);margin-bottom:28px;max-width:560px}
-.rise{animation:rise .8s var(--ease) both;animation-delay:calc(var(--d,0)*1ms)}
-@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-/* ebook mockup in the hero; a warm glow behind it lifts the navy cover off the navy background */
-.hero-art{position:relative;display:grid;place-items:center}
-.hero-art::before{content:"";position:absolute;left:4%;right:4%;top:6%;bottom:2%;border-radius:50%;background:radial-gradient(ellipse at 50% 50%,rgba(255,226,176,.42),rgba(251,176,65,.18) 42%,rgba(251,176,65,0) 70%);filter:blur(6px)}
-.hero-art img{position:relative;display:block;width:min(620px,100%);height:auto}
-/* flat cover image */
-.cover-img{display:block;height:auto;border-radius:6px 12px 12px 6px;box-shadow:0 2px 0 rgba(255,255,255,.08) inset,0 24px 50px rgba(3,7,18,.35),0 6px 14px rgba(3,7,18,.25)}
-/* form card */
-.fcard{position:relative;background:#fff;color:var(--ink);border-radius:var(--r-card);padding:30px;box-shadow:0 30px 60px rgba(3,7,18,.32)}
-.fhead{display:flex;gap:20px;align-items:flex-end;margin-bottom:18px}
-.ftag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--navy);background:var(--p-orange);padding:4px 12px;border-radius:var(--r-pill);margin-bottom:8px}
-.fcard h2{font-size:25px;line-height:1.2;margin-bottom:4px;color:var(--ink)}
-.fcard .fsub{color:var(--muted-2);font-size:14.5px;line-height:1.45}
-/* form heading stays on one line: font scales with the card width (container query units) */
-.fcard{container-type:inline-size}
-.fcard .fhead h2{white-space:nowrap;font-size:min(25px,6.7cqi)}
-form{display:grid;gap:14px}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-label{font-size:14px;font-weight:700;display:grid;gap:6px}
-input{font-family:inherit;font-size:16px;padding:13px 16px;border-radius:var(--r-input);border:1px solid var(--line);background:var(--grey);color:var(--ink);width:100%;transition:border-color .18s,box-shadow .18s,background-color .18s}
-input:focus{outline:none;border-color:var(--navy);background:#fff;box-shadow:0 0 0 4px rgba(251,176,65,.4)}
-input[aria-invalid=true]{border-color:#d93a1f}
-form .btn{width:100%;margin-top:4px}
-.form-note{font-size:13px;line-height:1.5;color:var(--muted-2);text-align:center}
-.form-note a{color:var(--navy);text-decoration:underline;text-underline-offset:2px}
-.err{font-size:13px;font-weight:600;color:#c2341a;min-height:0}
-.err:empty{display:none}
-/* success state */
-.fdone{display:grid;gap:14px;text-align:center;justify-items:center;padding:8px 0 4px}
-.fdone[hidden]{display:none}
-.fdone:focus{outline:none}
-.done-ico{width:56px;height:56px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:26px;font-weight:900;animation:popIn .5s cubic-bezier(.3,1.6,.5,1) both}
-@keyframes popIn{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
-.fdone h2{font-size:26px;margin:0}
-.fdone p{color:var(--muted);font-size:16px;max-width:36ch}
-.fdone .btn{width:100%}
-/* pain */
-.pain{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.pain>*{min-width:0}
-.pc{background:var(--grey);border-radius:var(--r-card);overflow:hidden;display:flex;flex-direction:column;transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
-.pc figure{position:relative;margin:0;aspect-ratio:16/9;background:var(--grey-2);overflow:hidden}
-.pc figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%}
-.pc figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 14px 14px;text-align:center;color:#fff;font-weight:700;font-size:18px;line-height:1.3;text-shadow:0 2px 10px rgba(0,0,0,.6);background:linear-gradient(transparent,rgba(10,14,40,.82))}
-.pc .txt{padding:22px 26px 28px}
-.pc p{color:var(--muted);font-size:16px}
-.pc.claim figure{background:radial-gradient(circle at 80% 0%,rgba(70,86,170,.6),transparent 60%),linear-gradient(160deg,var(--space),var(--navy));display:grid;place-items:center}
-.inv{position:relative;width:min(210px,62%);background:#fff;border-radius:14px;padding:16px 18px 20px;transform:rotate(-4deg);box-shadow:0 24px 44px rgba(3,7,18,.4);display:grid;gap:9px}
-.inv b{font-family:var(--head);color:var(--navy);font-size:15px;letter-spacing:.02em}
-.bar-l{display:block;height:9px;border-radius:6px;background:#e5e7eb}.bar-l.w2{width:72%}.bar-l.w3{width:48%}
-.stamp{position:absolute;left:50%;top:54%;transform:translate(-50%,-50%) rotate(-8deg);padding:6px 12px;border:3px solid #ea3a1f;border-radius:8px;color:#ea3a1f;font-weight:900;font-size:17px;white-space:nowrap;letter-spacing:.02em;background:rgba(255,255,255,.92)}
-.js .pc.claim:not(.in) .stamp{opacity:0;transform:translate(-50%,-50%) rotate(-8deg) scale(1.9)}
-.pc.claim.in .stamp{transition:opacity .15s .6s,transform .45s cubic-bezier(.2,1.3,.4,1) .6s}
-.pain-after{margin-top:28px;font-family:var(--head);font-weight:700;font-size:clamp(19px,1.8vw,23px);line-height:1.35;text-align:center;color:var(--navy)}
-@media (hover:hover) and (pointer:fine){.pc:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(10,14,26,.1)}}
-/* what's inside */
-#isi{padding-top:0}
-.isi-box{background:var(--grey);border-radius:var(--r-box);padding:60px 56px;display:grid;grid-template-columns:.55fr 1.45fr;gap:30px 48px;align-items:center}
-.isi-head{grid-column:1/-1}
-.isi-head h2{margin-bottom:6px}
-.isi-box>*{min-width:0}
-.isi-art{display:grid;place-items:center;position:relative;padding:20px 0}
-.isi-art::before{content:"";position:absolute;width:82%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(251,176,65,.35),rgba(251,176,65,0) 68%)}
-.isi-art .cover-img{position:relative;width:min(300px,80%);transform:rotate(-3deg)}
-.isi-meta{color:var(--muted);font-size:16px}
-.toc{list-style:none;counter-reset:t;display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 26px}
-.toc li{display:flex;gap:14px;align-items:flex-start;background:#fff;border-radius:20px;padding:16px 18px;counter-increment:t}
-.toc li::before{content:counter(t);flex:none;width:32px;height:32px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px;margin-top:1px}
-.toc b{display:block;font-size:16px;line-height:1.35;margin-bottom:3px}
-.toc span{display:block;font-size:14.5px;color:var(--muted);line-height:1.45}
-.for{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:26px}
-.for>b{font-size:15px;margin-right:4px}
-.chip{display:inline-block;padding:6px 11px;border-radius:var(--r-pill);background:#fff;border:1px solid var(--line);color:var(--navy);font-weight:700;font-size:13.5px}
-/* trust */
-.trust{text-align:center;padding-top:0}
-.trust h2{font-size:clamp(24px,2.6vw,32px)}
-.trust .lead{margin:0 auto 28px}
-.awards{display:flex;justify-content:center;align-items:center;gap:28px;flex-wrap:wrap;margin:0 auto 32px}
-.awards img{display:block;width:clamp(140px,16vw,180px);height:auto;border-radius:14px}
-.awards img+img{box-shadow:0 0 0 1px var(--line);border-radius:12px}
-.logos{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px;max-width:980px;margin:0 auto}
-.logo-pill{height:56px;padding:0 20px;min-width:120px;border-radius:var(--r-pill);background:var(--grey);display:grid;place-items:center}
-.logo-pill img{display:block;max-height:28px;max-width:92px;width:auto;height:auto;object-fit:contain;mix-blend-mode:multiply}
-.logo-pill.sq img{max-height:42px;max-width:44px}
-.logo-pill.w{min-width:170px}.logo-pill.w img{max-width:132px;max-height:36px}
-.logo-pill.z img{transform:scale(1.6)}
-/* final CTA */
-.final{padding-top:0}
-.final-box{position:relative;overflow:hidden;background:radial-gradient(circle at 78% 30%,rgba(70,86,170,.55),transparent 50%),linear-gradient(135deg,var(--navy),var(--space-2) 70%);color:#fff;border-radius:var(--r-box);padding:60px 56px;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
-.final-box>*{min-width:0}
-.final-box .cover-img{width:150px;transform:rotate(-4deg);margin-bottom:30px}
-.final-box h2{color:#fff}
-.final-box .fcard h2{color:var(--ink)}
-.final-copy p{color:rgba(255,255,255,.9);max-width:520px}
-/* footer */
-footer{padding:44px 0 40px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
-footer .container{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
-footer img{display:block;height:44px;width:auto}
-footer .fl{display:flex;gap:18px;flex-wrap:wrap}
-footer a:hover{color:var(--navy)}
-.mbar{display:none}
-/* scroll reveal */
-.js .rv{transition:opacity .6s var(--ease),transform .6s var(--ease);transition-delay:var(--d,0ms)}
-.js .rv:not(.in){opacity:0;transform:translateY(16px)}
-@media (max-width:1100px){
-  .isi-box{grid-template-columns:1fr}
-  .isi-art{display:none}
-}
-@media (max-width:1024px){
-  .pain{grid-template-columns:1fr 1fr}
-  .pc.claim{grid-column:1/-1}
-  .pc.claim figure{aspect-ratio:auto;min-height:220px}
-}
-@media (max-width:900px){
-  section{padding:60px 0}
-  .hero{padding:40px 0 56px}
-  .hero .container{grid-template-columns:1fr;gap:32px}
-  .hero-art img{width:min(460px,100%)}
-  .isi-box{grid-template-columns:1fr;padding:36px 22px;gap:28px;border-radius:28px}
-  .isi-art .cover-img{width:210px}
-  .final-box{grid-template-columns:1fr;padding:40px 22px;gap:28px;border-radius:28px;text-align:center;justify-items:center}
-  .final-copy{display:grid;justify-items:center}
-  .final-box .cover-img{width:120px;margin-bottom:22px}
-  .final-copy p{margin-left:auto;margin-right:auto}
-  .final-box .fcard{justify-self:stretch;text-align:left}
-  .logo-pill{min-width:0;width:calc(33.333% - 8px);padding:0 10px;height:50px}
-  .awards{gap:16px}.awards img{width:min(40vw,160px)}
-  footer{padding-bottom:104px}
-  .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:55;background:#fff;padding:10px 4%;box-shadow:0 -1px 0 var(--line);transition:transform .3s var(--ease)}
-  .mbar.off{transform:translateY(110%)}
-  .mbar .btn{flex:1;min-height:50px}
-}
-@media (max-width:700px){
-  .pain{grid-template-columns:1fr}
-  .toc{grid-template-columns:1fr;gap:10px}
-}
-@media (max-width:560px){
-  body{font-size:16px}
-  .fcard{padding:24px 20px}
-  .fhead{gap:16px}
-  .fcard h2{font-size:22px}
-  .row2{grid-template-columns:1fr}
-  .logos{gap:8px}
-  .logo-pill,.logo-pill.w{width:calc(33.333% - 6px);min-width:0;height:46px;padding:0 8px}
-  .logo-pill img{max-width:78px;max-height:24px}
-  .logo-pill.w img{max-width:86px;max-height:28px}
-  .logo-pill.sq img{max-width:34px;max-height:32px}
-  .toc li{padding:16px 18px;gap:14px}
-}
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{transition:none !important;animation:none !important}
-  .js .rv:not(.in){opacity:1;transform:none}
-  .js .pc.claim:not(.in) .stamp{opacity:1;transform:translate(-50%,-50%) rotate(-8deg)}
-  .hero h1 .hl::before{transform:none}.hero h1 .hl span{color:var(--navy)}
-}
-</style>
-<!-- Meta Pixel Code -->
-<script>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '1254121909109146');
-fbq('track', 'PageView');
-</script>
-<noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=1254121909109146&ev=PageView&noscript=1"
-/></noscript>
-<!-- End Meta Pixel Code -->
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5J2WGGN3"></script>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=AW-16653050746"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'AW-16653050746');
-</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>document.documentElement.classList.add('js')</script>
+  <title>Panduan Gratis: Klaim Pending = Cashflow Sekarat | MAXY AI</title>
+  <meta name="description"
+    content="Panduan gratis 37 halaman untuk pimpinan RS: di mana klaim BPJS dan asuransi tersangkut, apa yang sudah dicoba RS lain, dan berapa yang bisa dihemat dengan AI, tanpa ganti SIMRS.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Panduan Gratis: Klaim Pending = Cashflow Sekarat">
+  <meta property="og:description"
+    content="Di mana klaim BPJS dan asuransi Anda tersangkut, apa yang sudah dicoba RS lain, dan berapa waktu serta biaya yang bisa dihemat dengan bantuan AI.">
+  <link rel="canonical" href="https://www.maxy.asia/maxy-ai/healthcare-ebook-klaim">
+  <meta property="og:url" content="https://www.maxy.asia/maxy-ai/healthcare-ebook-klaim">
+  <meta property="og:site_name" content="MAXY AI">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:image" content="https://www.maxy.asia/maxy-ai/media/og-ebook-klaim.jpg?v=3">
+  <meta property="og:image:secure_url" content="https://www.maxy.asia/maxy-ai/media/og-ebook-klaim.jpg?v=3">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Panduan gratis Klaim Pending = Cashflow Sekarat dari MAXY AI">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://www.maxy.asia/maxy-ai/media/og-ebook-klaim.jpg?v=3">
+  <link rel="preload" href="media/ebook-mockup-stand.webp?v=3" as="image" type="image/webp">
+  <link rel="preload" href="media/fonts/Garet-Book.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="media/fonts/Agrandir-TextBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" type="image/png" href="media/favicon.png">
+  <link rel="apple-touch-icon" href="media/apple-touch-icon.png">
+  <meta name="theme-color" content="#232e64">
+  <style>
+    @font-face {
+      font-family: 'Garet';
+      src: url('media/fonts/Garet-Book.woff2') format('woff2');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap
+    }
+
+    @font-face {
+      font-family: 'Garet';
+      src: url('media/fonts/Garet-Heavy.woff2') format('woff2');
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap
+    }
+
+    @font-face {
+      font-family: 'Agrandir';
+      src: url('media/fonts/Agrandir-Regular.woff2') format('woff2');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap
+    }
+
+    @font-face {
+      font-family: 'Agrandir';
+      src: url('media/fonts/Agrandir-TextBold.woff2') format('woff2');
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap
+    }
+
+    :root {
+      --navy: #232e64;
+      --navy-2: #2e3b7d;
+      --space: #1a2250;
+      --space-2: #0f1438;
+      --mid: #3b4a8f;
+      --orange: #fbb041;
+      --orange-2: #e99a22;
+      --ink: #1a1a1a;
+      --muted: #4b5563;
+      --muted-2: #6b7280;
+      --line: #e5e7eb;
+      --grey: #f5f7f9;
+      --grey-2: #f1f3f5;
+      --p-navy: #e8eaf2;
+      --p-orange: #fdf0d9;
+      --r-card: 28px;
+      --r-box: 36px;
+      --r-pill: 999px;
+      --r-input: 12px;
+      --head: 'Agrandir', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      --sans: 'Garet', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      --ease: cubic-bezier(.2, .7, .2, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    [hidden] {
+      display: none !important
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 88px
+    }
+
+    body {
+      font-family: var(--sans);
+      color: var(--ink);
+      background: #fff;
+      font-size: 17px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -webkit-text-size-adjust: 100%;
+      overflow-x: hidden
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none
+    }
+
+    img {
+      max-width: 100%
+    }
+
+    .container {
+      width: min(1200px, 92%);
+      margin: 0 auto
+    }
+
+    h1,
+    h2,
+    h3 {
+      text-wrap: balance
+    }
+
+    p,
+    li {
+      text-wrap: pretty
+    }
+
+    h2 {
+      font-family: var(--head);
+      font-size: clamp(28px, 3.2vw, 40px);
+      line-height: 1.15;
+      font-weight: 700;
+      letter-spacing: -.015em;
+      margin-bottom: 14px
+    }
+
+    h3 {
+      font-family: var(--head);
+      font-size: 21px;
+      line-height: 1.25;
+      font-weight: 700;
+      margin-bottom: 8px
+    }
+
+    .lead {
+      font-size: clamp(16px, 1.4vw, 18px);
+      color: var(--muted);
+      max-width: 640px
+    }
+
+    section {
+      padding: 80px 0
+    }
+
+    ::selection {
+      background: #ffe2b0;
+      color: var(--ink)
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--navy);
+      outline-offset: 3px;
+      border-radius: 10px
+    }
+
+    .sitebar :focus-visible,
+    .hero :focus-visible,
+    .final-box :focus-visible {
+      outline-color: var(--orange)
+    }
+
+    .final-box .fcard :focus-visible {
+      outline-color: var(--navy)
+    }
+
+    .head {
+      margin-bottom: 36px
+    }
+
+    .head.center {
+      text-align: center
+    }
+
+    .head.center h2,
+    .head.center .lead {
+      margin-left: auto;
+      margin-right: auto
+    }
+
+    /* buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 52px;
+      padding: 0 28px;
+      border-radius: var(--r-pill);
+      font-weight: 700;
+      font-size: 16px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      font-family: inherit;
+      transition: transform .18s var(--ease), background-color .18s, box-shadow .18s
+    }
+
+    .btn:hover {
+      transform: translateY(-1px)
+    }
+
+    .btn:active {
+      transform: scale(.98)
+    }
+
+    .btn:disabled {
+      opacity: .7;
+      cursor: wait;
+      transform: none
+    }
+
+    .btn-primary {
+      background: var(--orange);
+      color: var(--navy)
+    }
+
+    .btn-primary:hover {
+      background: var(--orange-2);
+      box-shadow: 0 10px 24px rgba(251, 176, 65, .45)
+    }
+
+    /* header */
+    .sitebar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(35, 46, 100, .95);
+      backdrop-filter: saturate(160%) blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, .06)
+    }
+
+    .sitebar .container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 72px
+    }
+
+    .sitebar img {
+      display: block;
+      height: 46px;
+      width: auto
+    }
+
+    /* hero: copy left, form right */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      color: #fff;
+      padding: 48px 0 64px;
+      background: radial-gradient(circle at 78% 30%, rgba(70, 86, 170, .55), transparent 48%), radial-gradient(circle at 8% 95%, rgba(251, 176, 65, .12), transparent 42%), linear-gradient(135deg, var(--navy), var(--space-2) 70%)
+    }
+
+    .hero .stars {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: .5;
+      background-image: radial-gradient(1px 1px at 12% 18%, #fff, transparent), radial-gradient(1px 1px at 28% 62%, #fff, transparent), radial-gradient(1px 1px at 44% 30%, #ffe9c4, transparent), radial-gradient(1px 1px at 58% 82%, #fff, transparent), radial-gradient(1px 1px at 66% 12%, #ffe9c4, transparent), radial-gradient(1px 1px at 82% 44%, #fff, transparent), radial-gradient(1px 1px at 92% 74%, #fff, transparent), radial-gradient(1px 1px at 6% 86%, #ffe9c4, transparent), radial-gradient(1px 1px at 36% 8%, #fff, transparent)
+    }
+
+    .hero .glow {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none
+    }
+
+    .hero .g1 {
+      width: 640px;
+      height: 640px;
+      left: -180px;
+      top: -160px;
+      background: radial-gradient(circle, rgba(86, 104, 200, .5), transparent 66%);
+      animation: drift1 18s ease-in-out infinite alternate
+    }
+
+    .hero .g2 {
+      width: 560px;
+      height: 560px;
+      right: -120px;
+      bottom: -220px;
+      background: radial-gradient(circle, rgba(251, 176, 65, .22), transparent 66%);
+      animation: drift2 22s ease-in-out infinite alternate
+    }
+
+    @keyframes drift1 {
+      to {
+        transform: translate(200px, 110px) scale(1.12)
+      }
+    }
+
+    @keyframes drift2 {
+      to {
+        transform: translate(-220px, -80px) scale(1.18)
+      }
+    }
+
+    .hero .arc {
+      position: absolute;
+      left: -10%;
+      right: -30%;
+      bottom: -320px;
+      height: 520px;
+      border-radius: 50% 50% 0 0/60% 60% 0 0;
+      background: radial-gradient(ellipse at 50% 0, rgba(251, 176, 65, .14), rgba(10, 14, 26, 0) 70%);
+      border-top: 1px solid rgba(251, 176, 65, .5);
+      pointer-events: none
+    }
+
+    .hero .container {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 56px;
+      align-items: center
+    }
+
+    .hero .container>* {
+      min-width: 0
+    }
+
+    .hero h1 {
+      font-family: var(--head);
+      font-weight: 700;
+      font-size: clamp(30px, 4vw, 54px);
+      line-height: 1.1;
+      letter-spacing: -.01em;
+      text-transform: uppercase;
+      margin-bottom: 22px
+    }
+
+    .hero h1 .hl {
+      position: relative;
+      display: inline-block;
+      line-height: 1;
+      padding: .14em .2em .06em;
+      margin-top: .06em
+    }
+
+    .hero h1 .hl::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 14px;
+      background: var(--orange);
+      transform-origin: 0 50%;
+      animation: hl .8s var(--ease) .9s both
+    }
+
+    .hero h1 .hl span {
+      position: relative;
+      color: #fff;
+      animation: hlText .01s linear 1.25s both
+    }
+
+    @keyframes hl {
+      from {
+        transform: scaleX(0)
+      }
+
+      to {
+        transform: scaleX(1)
+      }
+    }
+
+    @keyframes hlText {
+      to {
+        color: var(--navy)
+      }
+    }
+
+    .hero .sub {
+      font-size: clamp(17px, 1.5vw, 19px);
+      color: rgba(255, 255, 255, .9);
+      margin-bottom: 28px;
+      max-width: 560px
+    }
+
+    .rise {
+      animation: rise .8s var(--ease) both;
+      animation-delay: calc(var(--d, 0)*1ms)
+    }
+
+    @keyframes rise {
+      from {
+        opacity: 0;
+        transform: translateY(18px)
+      }
+
+      to {
+        opacity: 1;
+        transform: none
+      }
+    }
+
+    /* ebook mockup in the hero; a warm glow behind it lifts the navy cover off the navy background */
+    .hero-art {
+      position: relative;
+      display: grid;
+      place-items: center
+    }
+
+    .hero-art::before {
+      content: "";
+      position: absolute;
+      left: 4%;
+      right: 4%;
+      top: 6%;
+      bottom: 2%;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at 50% 50%, rgba(255, 226, 176, .42), rgba(251, 176, 65, .18) 42%, rgba(251, 176, 65, 0) 70%);
+      filter: blur(6px)
+    }
+
+    .hero-art img {
+      position: relative;
+      display: block;
+      width: min(620px, 100%);
+      height: auto
+    }
+
+    /* flat cover image */
+    .cover-img {
+      display: block;
+      height: auto;
+      border-radius: 6px 12px 12px 6px;
+      box-shadow: 0 2px 0 rgba(255, 255, 255, .08) inset, 0 24px 50px rgba(3, 7, 18, .35), 0 6px 14px rgba(3, 7, 18, .25)
+    }
+
+    /* form card */
+    .fcard {
+      position: relative;
+      background: #fff;
+      color: var(--ink);
+      border-radius: var(--r-card);
+      padding: 30px;
+      box-shadow: 0 30px 60px rgba(3, 7, 18, .32)
+    }
+
+    .fhead {
+      display: flex;
+      gap: 20px;
+      align-items: flex-end;
+      margin-bottom: 18px
+    }
+
+    .ftag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--navy);
+      background: var(--p-orange);
+      padding: 4px 12px;
+      border-radius: var(--r-pill);
+      margin-bottom: 8px
+    }
+
+    .fcard h2 {
+      font-size: 25px;
+      line-height: 1.2;
+      margin-bottom: 4px;
+      color: var(--ink)
+    }
+
+    .fcard .fsub {
+      color: var(--muted-2);
+      font-size: 14.5px;
+      line-height: 1.45
+    }
+
+    /* form heading stays on one line: font scales with the card width (container query units) */
+    .fcard {
+      container-type: inline-size
+    }
+
+    .fcard .fhead h2 {
+      white-space: nowrap;
+      font-size: min(25px, 6.7cqi)
+    }
+
+    form {
+      display: grid;
+      gap: 14px
+    }
+
+    .row2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px
+    }
+
+    label {
+      font-size: 14px;
+      font-weight: 700;
+      display: grid;
+      gap: 6px
+    }
+
+    input {
+      font-family: inherit;
+      font-size: 16px;
+      padding: 13px 16px;
+      border-radius: var(--r-input);
+      border: 1px solid var(--line);
+      background: var(--grey);
+      color: var(--ink);
+      width: 100%;
+      transition: border-color .18s, box-shadow .18s, background-color .18s
+    }
+
+    input:focus {
+      outline: none;
+      border-color: var(--navy);
+      background: #fff;
+      box-shadow: 0 0 0 4px rgba(251, 176, 65, .4)
+    }
+
+    input[aria-invalid=true] {
+      border-color: #d93a1f
+    }
+
+    form .btn {
+      width: 100%;
+      margin-top: 4px
+    }
+
+    .form-note {
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--muted-2);
+      text-align: center
+    }
+
+    .form-note a {
+      color: var(--navy);
+      text-decoration: underline;
+      text-underline-offset: 2px
+    }
+
+    .err {
+      font-size: 13px;
+      font-weight: 600;
+      color: #c2341a;
+      min-height: 0
+    }
+
+    .err:empty {
+      display: none
+    }
+
+    /* success state */
+    .fdone {
+      display: grid;
+      gap: 14px;
+      text-align: center;
+      justify-items: center;
+      padding: 8px 0 4px
+    }
+
+    .fdone[hidden] {
+      display: none
+    }
+
+    .fdone:focus {
+      outline: none
+    }
+
+    .done-ico {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 26px;
+      font-weight: 900;
+      animation: popIn .5s cubic-bezier(.3, 1.6, .5, 1) both
+    }
+
+    @keyframes popIn {
+      from {
+        transform: scale(.4);
+        opacity: 0
+      }
+
+      to {
+        transform: none;
+        opacity: 1
+      }
+    }
+
+    .fdone h2 {
+      font-size: 26px;
+      margin: 0
+    }
+
+    .fdone p {
+      color: var(--muted);
+      font-size: 16px;
+      max-width: 36ch
+    }
+
+    .fdone .btn {
+      width: 100%
+    }
+
+    /* pain */
+    .pain {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px
+    }
+
+    .pain>* {
+      min-width: 0
+    }
+
+    .pc {
+      background: var(--grey);
+      border-radius: var(--r-card);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform .3s var(--ease), box-shadow .3s var(--ease)
+    }
+
+    .pc figure {
+      position: relative;
+      margin: 0;
+      aspect-ratio: 16/9;
+      background: var(--grey-2);
+      overflow: hidden
+    }
+
+    .pc figure img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 25%
+    }
+
+    .pc figcaption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 34px 14px 14px;
+      text-align: center;
+      color: #fff;
+      font-weight: 700;
+      font-size: 18px;
+      line-height: 1.3;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, .6);
+      background: linear-gradient(transparent, rgba(10, 14, 40, .82))
+    }
+
+    .pc .txt {
+      padding: 22px 26px 28px
+    }
+
+    .pc p {
+      color: var(--muted);
+      font-size: 16px
+    }
+
+    .pc.claim figure {
+      background: radial-gradient(circle at 80% 0%, rgba(70, 86, 170, .6), transparent 60%), linear-gradient(160deg, var(--space), var(--navy));
+      display: grid;
+      place-items: center
+    }
+
+    .inv {
+      position: relative;
+      width: min(210px, 62%);
+      background: #fff;
+      border-radius: 14px;
+      padding: 16px 18px 20px;
+      transform: rotate(-4deg);
+      box-shadow: 0 24px 44px rgba(3, 7, 18, .4);
+      display: grid;
+      gap: 9px
+    }
+
+    .inv b {
+      font-family: var(--head);
+      color: var(--navy);
+      font-size: 15px;
+      letter-spacing: .02em
+    }
+
+    .bar-l {
+      display: block;
+      height: 9px;
+      border-radius: 6px;
+      background: #e5e7eb
+    }
+
+    .bar-l.w2 {
+      width: 72%
+    }
+
+    .bar-l.w3 {
+      width: 48%
+    }
+
+    .stamp {
+      position: absolute;
+      left: 50%;
+      top: 54%;
+      transform: translate(-50%, -50%) rotate(-8deg);
+      padding: 6px 12px;
+      border: 3px solid #ea3a1f;
+      border-radius: 8px;
+      color: #ea3a1f;
+      font-weight: 900;
+      font-size: 17px;
+      white-space: nowrap;
+      letter-spacing: .02em;
+      background: rgba(255, 255, 255, .92)
+    }
+
+    .js .pc.claim:not(.in) .stamp {
+      opacity: 0;
+      transform: translate(-50%, -50%) rotate(-8deg) scale(1.9)
+    }
+
+    .pc.claim.in .stamp {
+      transition: opacity .15s .6s, transform .45s cubic-bezier(.2, 1.3, .4, 1) .6s
+    }
+
+    .pain-after {
+      margin-top: 28px;
+      font-family: var(--head);
+      font-weight: 700;
+      font-size: clamp(19px, 1.8vw, 23px);
+      line-height: 1.35;
+      text-align: center;
+      color: var(--navy)
+    }
+
+    @media (hover:hover) and (pointer:fine) {
+      .pc:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 20px 40px rgba(10, 14, 26, .1)
+      }
+    }
+
+    /* what's inside */
+    #isi {
+      padding-top: 0
+    }
+
+    .isi-box {
+      background: var(--grey);
+      border-radius: var(--r-box);
+      padding: 60px 56px;
+      display: grid;
+      grid-template-columns: .55fr 1.45fr;
+      gap: 30px 48px;
+      align-items: center
+    }
+
+    .isi-head {
+      grid-column: 1/-1
+    }
+
+    .isi-head h2 {
+      margin-bottom: 6px
+    }
+
+    .isi-box>* {
+      min-width: 0
+    }
+
+    .isi-art {
+      display: grid;
+      place-items: center;
+      position: relative;
+      padding: 20px 0
+    }
+
+    .isi-art::before {
+      content: "";
+      position: absolute;
+      width: 82%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(251, 176, 65, .35), rgba(251, 176, 65, 0) 68%)
+    }
+
+    .isi-art .cover-img {
+      position: relative;
+      width: min(300px, 80%);
+      transform: rotate(-3deg)
+    }
+
+    .isi-meta {
+      color: var(--muted);
+      font-size: 16px
+    }
+
+    .toc {
+      list-style: none;
+      counter-reset: t;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 0 0 26px
+    }
+
+    .toc li {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      background: #fff;
+      border-radius: 20px;
+      padding: 16px 18px;
+      counter-increment: t
+    }
+
+    .toc li::before {
+      content: counter(t);
+      flex: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 14px;
+      margin-top: 1px
+    }
+
+    .toc b {
+      display: block;
+      font-size: 16px;
+      line-height: 1.35;
+      margin-bottom: 3px
+    }
+
+    .toc span {
+      display: block;
+      font-size: 14.5px;
+      color: var(--muted);
+      line-height: 1.45
+    }
+
+    .for {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 26px
+    }
+
+    .for>b {
+      font-size: 15px;
+      margin-right: 4px
+    }
+
+    .chip {
+      display: inline-block;
+      padding: 6px 11px;
+      border-radius: var(--r-pill);
+      background: #fff;
+      border: 1px solid var(--line);
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 13.5px
+    }
+
+    /* trust */
+    .trust {
+      text-align: center;
+      padding-top: 0
+    }
+
+    .trust h2 {
+      font-size: clamp(24px, 2.6vw, 32px)
+    }
+
+    .trust .lead {
+      margin: 0 auto 28px
+    }
+
+    .awards {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 28px;
+      flex-wrap: wrap;
+      margin: 0 auto 32px
+    }
+
+    .awards img {
+      display: block;
+      width: clamp(140px, 16vw, 180px);
+      height: auto;
+      border-radius: 14px
+    }
+
+    .awards img+img {
+      box-shadow: 0 0 0 1px var(--line);
+      border-radius: 12px
+    }
+
+    .logos {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      max-width: 980px;
+      margin: 0 auto
+    }
+
+    .logo-pill {
+      height: 56px;
+      padding: 0 20px;
+      min-width: 120px;
+      border-radius: var(--r-pill);
+      background: var(--grey);
+      display: grid;
+      place-items: center
+    }
+
+    .logo-pill img {
+      display: block;
+      max-height: 28px;
+      max-width: 92px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      mix-blend-mode: multiply
+    }
+
+    .logo-pill.sq img {
+      max-height: 42px;
+      max-width: 44px
+    }
+
+    .logo-pill.w {
+      min-width: 170px
+    }
+
+    .logo-pill.w img {
+      max-width: 132px;
+      max-height: 36px
+    }
+
+    .logo-pill.z img {
+      transform: scale(1.6)
+    }
+
+    /* final CTA */
+    .final {
+      padding-top: 0
+    }
+
+    .final-box {
+      position: relative;
+      overflow: hidden;
+      background: radial-gradient(circle at 78% 30%, rgba(70, 86, 170, .55), transparent 50%), linear-gradient(135deg, var(--navy), var(--space-2) 70%);
+      color: #fff;
+      border-radius: var(--r-box);
+      padding: 60px 56px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 56px;
+      align-items: center
+    }
+
+    .final-box>* {
+      min-width: 0
+    }
+
+    .final-box .cover-img {
+      width: 150px;
+      transform: rotate(-4deg);
+      margin-bottom: 30px
+    }
+
+    .final-box h2 {
+      color: #fff
+    }
+
+    .final-box .fcard h2 {
+      color: var(--ink)
+    }
+
+    .final-copy p {
+      color: rgba(255, 255, 255, .9);
+      max-width: 520px
+    }
+
+    /* footer */
+    footer {
+      padding: 44px 0 40px;
+      border-top: 1px solid var(--line);
+      font-size: 14px;
+      color: var(--muted)
+    }
+
+    footer .container {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px
+    }
+
+    footer img {
+      display: block;
+      height: 44px;
+      width: auto
+    }
+
+    footer .fl {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap
+    }
+
+    footer a:hover {
+      color: var(--navy)
+    }
+
+    .mbar {
+      display: none
+    }
+
+    /* scroll reveal */
+    .js .rv {
+      transition: opacity .6s var(--ease), transform .6s var(--ease);
+      transition-delay: var(--d, 0ms)
+    }
+
+    .js .rv:not(.in) {
+      opacity: 0;
+      transform: translateY(16px)
+    }
+
+    @media (max-width:1100px) {
+      .isi-box {
+        grid-template-columns: 1fr
+      }
+
+      .isi-art {
+        display: none
+      }
+    }
+
+    @media (max-width:1024px) {
+      .pain {
+        grid-template-columns: 1fr 1fr
+      }
+
+      .pc.claim {
+        grid-column: 1/-1
+      }
+
+      .pc.claim figure {
+        aspect-ratio: auto;
+        min-height: 220px
+      }
+    }
+
+    @media (max-width:900px) {
+      section {
+        padding: 60px 0
+      }
+
+      .hero {
+        padding: 40px 0 56px
+      }
+
+      .hero .container {
+        grid-template-columns: 1fr;
+        gap: 32px
+      }
+
+      .hero-art img {
+        width: min(460px, 100%)
+      }
+
+      .isi-box {
+        grid-template-columns: 1fr;
+        padding: 36px 22px;
+        gap: 28px;
+        border-radius: 28px
+      }
+
+      .isi-art .cover-img {
+        width: 210px
+      }
+
+      .final-box {
+        grid-template-columns: 1fr;
+        padding: 40px 22px;
+        gap: 28px;
+        border-radius: 28px;
+        text-align: center;
+        justify-items: center
+      }
+
+      .final-copy {
+        display: grid;
+        justify-items: center
+      }
+
+      .final-box .cover-img {
+        width: 120px;
+        margin-bottom: 22px
+      }
+
+      .final-copy p {
+        margin-left: auto;
+        margin-right: auto
+      }
+
+      .final-box .fcard {
+        justify-self: stretch;
+        text-align: left
+      }
+
+      .logo-pill {
+        min-width: 0;
+        width: calc(33.333% - 8px);
+        padding: 0 10px;
+        height: 50px
+      }
+
+      .awards {
+        gap: 16px
+      }
+
+      .awards img {
+        width: min(40vw, 160px)
+      }
+
+      footer {
+        padding-bottom: 104px
+      }
+
+      .mbar {
+        display: flex;
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 55;
+        background: #fff;
+        padding: 10px 4%;
+        box-shadow: 0 -1px 0 var(--line);
+        transition: transform .3s var(--ease)
+      }
+
+      .mbar.off {
+        transform: translateY(110%)
+      }
+
+      .mbar .btn {
+        flex: 1;
+        min-height: 50px
+      }
+    }
+
+    @media (max-width:700px) {
+      .pain {
+        grid-template-columns: 1fr
+      }
+
+      .toc {
+        grid-template-columns: 1fr;
+        gap: 10px
+      }
+    }
+
+    @media (max-width:560px) {
+      body {
+        font-size: 16px
+      }
+
+      .fcard {
+        padding: 24px 20px
+      }
+
+      .fhead {
+        gap: 16px
+      }
+
+      .fcard h2 {
+        font-size: 22px
+      }
+
+      .row2 {
+        grid-template-columns: 1fr
+      }
+
+      .logos {
+        gap: 8px
+      }
+
+      .logo-pill,
+      .logo-pill.w {
+        width: calc(33.333% - 6px);
+        min-width: 0;
+        height: 46px;
+        padding: 0 8px
+      }
+
+      .logo-pill img {
+        max-width: 78px;
+        max-height: 24px
+      }
+
+      .logo-pill.w img {
+        max-width: 86px;
+        max-height: 28px
+      }
+
+      .logo-pill.sq img {
+        max-width: 34px;
+        max-height: 32px
+      }
+
+      .toc li {
+        padding: 16px 18px;
+        gap: 14px
+      }
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+      html {
+        scroll-behavior: auto
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition: none !important;
+        animation: none !important
+      }
+
+      .js .rv:not(.in) {
+        opacity: 1;
+        transform: none
+      }
+
+      .js .pc.claim:not(.in) .stamp {
+        opacity: 1;
+        transform: translate(-50%, -50%) rotate(-8deg)
+      }
+
+      .hero h1 .hl::before {
+        transform: none
+      }
+
+      .hero h1 .hl span {
+        color: var(--navy)
+      }
+    }
+  </style>
+  <!-- Meta Pixel Code -->
+  <script>
+    !function (f, b, e, v, n, t, s) {
+      if (f.fbq) return; n = f.fbq = function () {
+        n.callMethod ?
+        n.callMethod.apply(n, arguments) : n.queue.push(arguments)
+      };
+      if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0';
+      n.queue = []; t = b.createElement(e); t.async = !0;
+      t.src = v; s = b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t, s)
+    }(window, document, 'script',
+      'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1254121909109146');
+    fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+      src="https://www.facebook.com/tr?id=1254121909109146&ev=PageView&noscript=1" /></noscript>
+  <!-- End Meta Pixel Code -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5J2WGGN3"></script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-16653050746"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'AW-16653050746');
+  </script>
 </head>
+
 <body>
 
-<header class="sitebar">
-  <div class="container">
-    <a href="#" aria-label="MAXY AI"><img src="media/logo-maxyai-dark.webp" width="560" height="180" alt="MAXY AI"></a>
-  </div>
-</header>
-
-<!-- HERO -->
-<section class="hero">
-  <div class="stars" aria-hidden="true"></div><div class="glow g1" aria-hidden="true"></div><div class="glow g2" aria-hidden="true"></div><div class="arc" aria-hidden="true"></div>
-  <div class="container">
-    <div class="hero-copy">
-      <h1 class="rise" style="--d:100">Klaim pending = <span class="hl"><span>cashflow&nbsp;sekarat.</span></span></h1>
-      <p class="sub rise" style="--d:250">Di mana klaim BPJS dan asuransi Anda tersangkut, apa yang sudah dicoba RS lain, dan berapa waktu serta biaya yang bisa dihemat dengan bantuan AI.</p>
-      <a href="#unduh" class="btn btn-primary rise" style="--d:350">Download Panduan Gratis <span aria-hidden="true">→</span></a>
+  <header class="sitebar">
+    <div class="container">
+      <a href="#" aria-label="MAXY AI"><img src="media/logo-maxyai-dark.webp" width="560" height="180"
+          alt="MAXY AI"></a>
     </div>
+  </header>
 
-    <div class="hero-art rise" style="--d:300">
-      <img src="media/ebook-mockup-stand.webp?v=3" width="1200" height="920" alt="Panduan Klaim Pending = Cashflow Sekarat dalam bentuk buku dan e-reader" fetchpriority="high" decoding="async">
-    </div>
-  </div>
-</section>
-
-<!-- PAIN -->
-<section id="masalah">
-  <div class="container">
-    <div class="head center rv"><h2>Kenal situasi ini di meja klaim RS Anda?</h2></div>
-    <div class="pain">
-      <article class="pc claim rv">
-        <figure aria-hidden="true"><div class="inv"><b>KLAIM</b><span class="bar-l"></span><span class="bar-l w2"></span><span class="bar-l w3"></span><span class="bar-l w2"></span><div class="stamp">DIKEMBALIKAN</div></div></figure>
-        <div class="txt"><h3>Klaim dikembalikan, lalu menunggu lagi.</h3><p>Berkas direvisi dan dikirim ulang, kemudian tim kembali menunggu. Siklus ini menyita waktu tim casemix dan menahan arus kas RS Anda.</p></div>
-      </article>
-      <article class="pc rv">
-        <figure><img src="media/hc-berkas-hijab-putih.webp?v=2" width="1505" height="652" alt="Staf RS berhijab putih bertopang tangan di antara tumpukan map berkas pasien" loading="lazy" decoding="async"></figure>
-        <div class="txt"><h3>Berkas kurang satu, klaim tertunda.</h3><p>Satu dokumen tertinggal atau satu kode diagnosis yang tidak sesuai sudah cukup untuk menunda klaim, dan biasanya baru ketahuan setelah berkasnya dikembalikan.</p></div>
-      </article>
-      <article class="pc rv">
-        <figure><img src="media/hc-asuransi-refresh.webp" width="468" height="250" alt="Admin RS menopang dagu di depan komputer" loading="lazy" decoding="async"></figure>
-        <div class="txt"><h3>Staf ditambah, masalahnya tetap sama.</h3><p>Saat klaim menumpuk, langkah yang biasa diambil adalah menambah staf admin. Biayanya naik, sementara berkas tetap diperiksa dengan cara yang sama.</p></div>
-      </article>
-    </div>
-    <p class="pain-after rv">Sebagian besar klaim pending berawal dari dalam RS. Berkas tidak lengkap dan kode diagnosis tidak sesuai. Masalah ini lolos karena pengecekan masih manual.</p>
-  </div>
-</section>
-
-<!-- WHAT'S INSIDE -->
-<section id="isi">
-  <div class="container">
-    <div class="isi-box">
-      <div class="isi-head">
-        <h2 class="rv">Apa saja yang dibahas dalam panduan ini?</h2>
-        <p class="isi-meta rv">8 bab, 37 halaman. Setiap angka disertai sumbernya.</p>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="stars" aria-hidden="true"></div>
+    <div class="glow g1" aria-hidden="true"></div>
+    <div class="glow g2" aria-hidden="true"></div>
+    <div class="arc" aria-hidden="true"></div>
+    <div class="container">
+      <div class="hero-copy">
+        <h1 class="rise" style="--d:100">Klaim pending = <span class="hl"><span>cashflow&nbsp;sekarat.</span></span>
+        </h1>
+        <p class="sub rise" style="--d:250">Di mana klaim BPJS dan asuransi Anda tersangkut, apa yang sudah dicoba RS
+          lain, dan berapa waktu serta biaya yang bisa dihemat dengan bantuan AI.</p>
+        <a href="#unduh" class="btn btn-primary rise" style="--d:350">Download Panduan Gratis <span
+            aria-hidden="true">→</span></a>
       </div>
-      <div class="isi-art rv">
-        <img class="cover-img" src="media/ebook-cover.webp?v=3" width="600" height="849" alt="Sampul panduan Klaim Pending = Cashflow Sekarat untuk pimpinan rumah sakit" loading="lazy" decoding="async">
-      </div>
-      <div>
-        <ol class="toc">
-          <li class="rv"><div><b>Uang RS tertahan di mana</b><span>Angka pending nasional, penyebab terbesar, dan aturan yang sedang berubah.</span></div></li>
-          <li class="rv"><div><b>Perjalanan satu berkas klaim</b><span>Delapan tahap, empat titik rawan, dan tenggat yang perlu dijaga.</span></div></li>
-          <li class="rv"><div><b>Pasien asuransi: boleh pulang, belum bisa pulang</b><span>Alur penjaminan non-JKN dan penyebab penolakan.</span></div></li>
-          <li class="rv"><div><b>Empat cerita dari RS Indonesia</b><span>Kasus dari penelitian publik di RSHS, RSUP Dr. Sardjito, RS Pusat Pertamina, RS UNS, RS Siloam, dan RS Hermina.</span></div></li>
-          <li class="rv"><div><b>RS yang sudah mulai memakai AI</b><span>RS Akademik UGM, RS Sari Asih Bintaro, dan lima pelajaran untuk direksi.</span></div></li>
-          <li class="rv"><div><b>Cara AI membantu, tanpa ganti SIMRS</b><span>Empat asisten AI, cara menyambung ke sistem RS, dan aturan mainnya.</span></div></li>
-          <li class="rv"><div><b>Hitung sendiri: waktu, biaya, dan kas</b><span>Simulasi RS 4.000 berkas per bulan, plus empat rumus untuk angka RS Anda.</span></div></li>
-          <li class="rv"><div><b>Mulai Senin depan</b><span>Lima permintaan untuk tim minggu ini, uji coba 90 hari, dan checklist memilih penyedia.</span></div></li>
-        </ol>
-        <div class="for rv"><b>Cocok untuk:</b><span class="chip">Direktur RS</span><span class="chip">Wadir keuangan</span><span class="chip">Wadir medis</span><span class="chip">Kepala casemix</span><span class="chip">Kepala IT</span></div>
-        <a href="#unduh" class="btn btn-primary rv">Download Panduan Gratis <span aria-hidden="true">→</span></a>
+
+      <div class="hero-art rise" style="--d:300">
+        <img src="media/ebook-mockup-stand.webp?v=3" width="1200" height="920"
+          alt="Panduan Klaim Pending = Cashflow Sekarat dalam bentuk buku dan e-reader" fetchpriority="high"
+          decoding="async">
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- TRUST -->
-<section class="trust">
-  <div class="container">
-    <h2 class="rv">Disusun oleh tim MAXY AI</h2>
-    <p class="lead rv">Berkolaborasi bersama 100+ perusahaan, kampus, dan institusi</p>
-    <div class="awards rv">
-      <img src="media/award-holoniq-2026.webp" alt="HolonIQ 2026 Southeast Asia EdTech 50" width="360" height="360" loading="lazy">
-      <img src="media/award-asocio-2026.webp" alt="ASOCIO AI in Education Award 2026 untuk PT Linkdataku Solusi Indonesia" width="420" height="372" loading="lazy">
-    </div>
-    <div class="logos">
-      <span class="logo-pill rv"><img src="media/partner-google-partner.webp" alt="Google Partner" loading="lazy"></span>
-      <span class="logo-pill rv"><img src="media/partner-schneider-electric.webp" alt="Schneider Electric" loading="lazy"></span>
-      <span class="logo-pill rv"><img src="media/partner-kawan-lama.webp" alt="Kawan Lama Group" loading="lazy"></span>
-      <span class="logo-pill z rv"><img src="media/partner-triputra-group.png" alt="Triputra Group" loading="lazy"></span>
-      <span class="logo-pill rv"><img src="media/partner-telkomsel-enterprise.webp" alt="Telkomsel Enterprise" loading="lazy"></span>
-      <span class="logo-pill sq rv"><img src="media/partner-kemendagri.webp" alt="Kementerian Dalam Negeri" loading="lazy"></span>
-      <span class="logo-pill w rv"><img src="media/partner-tzu-chi.webp" alt="Yayasan Buddha Tzu Chi Indonesia" loading="lazy"></span>
-      <span class="logo-pill rv"><img src="media/partner-tata-sarana-mandiri.webp" alt="PT Tata Sarana Mandiri" loading="lazy"></span>
-      <span class="logo-pill rv"><img src="media/partner-hidigi.webp" alt="HiDigi" loading="lazy"></span>
-      <span class="logo-pill sq rv"><img src="media/partner-lingotalk.webp" alt="Lingotalk" loading="lazy"></span>
-      <span class="logo-pill rv"><img src="media/partner-tess-international.webp" alt="TESS International" loading="lazy"></span>
-      <span class="logo-pill rv"><img src="media/partner-tibco.webp" alt="TIBCO Software" loading="lazy"></span>
-      <span class="logo-pill z rv"><img src="media/partner-mitraautomation.webp" alt="PT Mitra Automation" loading="lazy"></span>
-      <span class="logo-pill rv"><img src="media/partner-pakuwon.webp" alt="Pakuwon Group" loading="lazy"></span>
-      <span class="logo-pill rv"><img src="media/partner-mito.webp" alt="MITO" loading="lazy"></span>
-      <span class="logo-pill rv"><img src="media/partner-daai-tv.webp" alt="DAAI TV" loading="lazy"></span>
-      <span class="logo-pill w rv"><img src="media/partner-adira-drive.webp" alt="Adira Finance" loading="lazy"></span>
-      <span class="logo-pill w rv"><img src="media/partner-anteraja-drive.webp" alt="Anteraja" loading="lazy"></span>
-      <span class="logo-pill w rv"><img src="media/partner-astari-niagara.webp" alt="Astari Niagara" loading="lazy"></span>
-      <span class="logo-pill sq rv"><img src="media/partner-galva-technologies.webp" alt="Galva Technologies" loading="lazy"></span>
-      <span class="logo-pill w rv"><img src="media/partner-tdr.webp" alt="TDR High Performance Technology" loading="lazy"></span>
-      <span class="logo-pill w rv"><img src="media/partner-assa.webp" alt="ASSA" loading="lazy"></span>
-    </div>
-  </div>
-</section>
-
-<!-- FORM -->
-<section class="final">
-  <div class="container">
-    <div class="final-box">
-      <div class="final-copy">
-        <img class="cover-img rv" src="media/ebook-cover.webp?v=3" width="600" height="849" alt="Sampul panduan Klaim Pending = Cashflow Sekarat" loading="lazy" decoding="async">
-        <h2 class="rv">Saatnya klaim RS Anda cair lebih cepat.</h2>
-        <p class="rv">Isi data Anda dan download panduannya gratis sekarang.</p>
+  <!-- PAIN -->
+  <section id="masalah">
+    <div class="container">
+      <div class="head center rv">
+        <h2>Kenal situasi ini di meja klaim RS Anda?</h2>
       </div>
-      <div class="fcard rv" id="unduh">
-        <div class="fhead">
-          <div>
-            <span class="ftag">Panduan gratis</span>
-            <h2>Download panduannya sekarang</h2>
-            <p class="fsub">Pastikan email Anda aktif karena panduan akan dikirimkan ke email Anda.</p>
+      <div class="pain">
+        <article class="pc claim rv">
+          <figure aria-hidden="true">
+            <div class="inv"><b>KLAIM</b><span class="bar-l"></span><span class="bar-l w2"></span><span
+                class="bar-l w3"></span><span class="bar-l w2"></span>
+              <div class="stamp">DIKEMBALIKAN</div>
+            </div>
+          </figure>
+          <div class="txt">
+            <h3>Klaim dikembalikan, lalu menunggu lagi.</h3>
+            <p>Berkas direvisi dan dikirim ulang, kemudian tim kembali menunggu. Siklus ini menyita waktu tim casemix
+              dan menahan arus kas RS Anda.</p>
           </div>
+        </article>
+        <article class="pc rv">
+          <figure><img src="media/hc-berkas-hijab-putih.webp?v=2" width="1505" height="652"
+              alt="Staf RS berhijab putih bertopang tangan di antara tumpukan map berkas pasien" loading="lazy"
+              decoding="async"></figure>
+          <div class="txt">
+            <h3>Berkas kurang satu, klaim tertunda.</h3>
+            <p>Satu dokumen tertinggal atau satu kode diagnosis yang tidak sesuai sudah cukup untuk menunda klaim, dan
+              biasanya baru ketahuan setelah berkasnya dikembalikan.</p>
+          </div>
+        </article>
+        <article class="pc rv">
+          <figure><img src="media/hc-asuransi-refresh.webp" width="468" height="250"
+              alt="Admin RS menopang dagu di depan komputer" loading="lazy" decoding="async"></figure>
+          <div class="txt">
+            <h3>Staf ditambah, masalahnya tetap sama.</h3>
+            <p>Saat klaim menumpuk, langkah yang biasa diambil adalah menambah staf admin. Biayanya naik, sementara
+              berkas tetap diperiksa dengan cara yang sama.</p>
+          </div>
+        </article>
+      </div>
+      <p class="pain-after rv">Sebagian besar klaim pending berawal dari dalam RS. Berkas tidak lengkap dan kode
+        diagnosis tidak sesuai. Masalah ini lolos karena pengecekan masih manual.</p>
+    </div>
+  </section>
+
+  <!-- WHAT'S INSIDE -->
+  <section id="isi">
+    <div class="container">
+      <div class="isi-box">
+        <div class="isi-head">
+          <h2 class="rv">Apa saja yang dibahas dalam panduan ini?</h2>
+          <p class="isi-meta rv">8 bab, 37 halaman. Setiap angka disertai sumbernya.</p>
         </div>
-
-        <form id="lead-form" novalidate onsubmit="return maxyLeadSubmit(event,this)">
-          <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0">
-          <label>Nama lengkap<input required name="nama" autocomplete="name" placeholder="Nama Anda" maxlength="120"></label>
-          <div class="row2">
-            <label>No. WhatsApp<input required type="tel" name="wa" inputmode="tel" autocomplete="tel" placeholder="08xx-xxxx-xxxx" maxlength="20"></label>
-            <label>Email<input required type="email" name="email" autocomplete="email" placeholder="nama@rumahsakit.co.id" maxlength="160"></label>
-          </div>
-          <label>Nama Rumah Sakit / Klinik<input required name="perusahaan" autocomplete="organization" placeholder="RS / Klinik ..." maxlength="160"></label>
-          <p class="err" role="alert"></p>
-          <button class="btn btn-primary" type="submit">Download Panduan Gratis <span aria-hidden="true">→</span></button>
-          <p class="form-note">Dengan mengisi form ini, Anda setuju dihubungi tim MAXY AI terkait panduan ini. <a href="https://maxy.academy/privacy-policy" target="_blank" rel="noopener">Kebijakan Privasi</a></p>
-        </form>
-
-        <div class="fdone" hidden tabindex="-1" role="status">
-          <span class="done-ico" aria-hidden="true">✓</span>
-          <h2>Terima kasih<span data-nama></span>!</h2>
-          <p>Panduan PDF lengkap sudah kami kirim ke <b data-email></b>.</p>
-          <p class="form-note">Jika email belum masuk dalam beberapa menit, cek folder Spam atau Promosi.</p>
-          <p class="form-note">Ingin membahas proses klaim di RS / klinik Anda? <a data-wa href="https://wa.me/628113555855" target="_blank" rel="noopener">Chat tim MAXY di WhatsApp</a></p>
+        <div class="isi-art rv">
+          <img class="cover-img" src="media/ebook-cover.webp?v=3" width="600" height="849"
+            alt="Sampul panduan Klaim Pending = Cashflow Sekarat untuk pimpinan rumah sakit" loading="lazy"
+            decoding="async">
+        </div>
+        <div>
+          <ol class="toc">
+            <li class="rv">
+              <div><b>Uang RS tertahan di mana</b><span>Angka pending nasional, penyebab terbesar, dan aturan yang
+                  sedang berubah.</span></div>
+            </li>
+            <li class="rv">
+              <div><b>Perjalanan satu berkas klaim</b><span>Delapan tahap, empat titik rawan, dan tenggat yang perlu
+                  dijaga.</span></div>
+            </li>
+            <li class="rv">
+              <div><b>Pasien asuransi: boleh pulang, belum bisa pulang</b><span>Alur penjaminan non-JKN dan penyebab
+                  penolakan.</span></div>
+            </li>
+            <li class="rv">
+              <div><b>Empat cerita dari RS Indonesia</b><span>Kasus dari penelitian publik di RSHS, RSUP Dr. Sardjito,
+                  RS Pusat Pertamina, RS UNS, RS Siloam, dan RS Hermina.</span></div>
+            </li>
+            <li class="rv">
+              <div><b>RS yang sudah mulai memakai AI</b><span>RS Akademik UGM, RS Sari Asih Bintaro, dan lima pelajaran
+                  untuk direksi.</span></div>
+            </li>
+            <li class="rv">
+              <div><b>Cara AI membantu, tanpa ganti SIMRS</b><span>Empat asisten AI, cara menyambung ke sistem RS, dan
+                  aturan mainnya.</span></div>
+            </li>
+            <li class="rv">
+              <div><b>Hitung sendiri: waktu, biaya, dan kas</b><span>Simulasi RS 4.000 berkas per bulan, plus empat
+                  rumus untuk angka RS Anda.</span></div>
+            </li>
+            <li class="rv">
+              <div><b>Mulai Senin depan</b><span>Lima permintaan untuk tim minggu ini, uji coba 90 hari, dan checklist
+                  memilih penyedia.</span></div>
+            </li>
+          </ol>
+          <div class="for rv"><b>Cocok untuk:</b><span class="chip">Direktur RS</span><span class="chip">Wadir
+              keuangan</span><span class="chip">Wadir medis</span><span class="chip">Kepala casemix</span><span
+              class="chip">Kepala IT</span></div>
+          <a href="#unduh" class="btn btn-primary rv">Download Panduan Gratis <span aria-hidden="true">→</span></a>
         </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<footer>
-  <div class="container">
-    <img src="media/logo-maxyai-light.webp" width="900" height="285" alt="MAXY AI" loading="lazy">
-    <div class="fl"><a href="https://maxy.academy/privacy-policy" target="_blank" rel="noopener">Kebijakan Privasi</a><a href="https://www.facebook.com/maxy.aicenter/" target="_blank" rel="noopener">Facebook</a><a href="https://www.instagram.com/maxy.aicenter" target="_blank" rel="noopener">Instagram</a><a href="https://wa.me/628113555855" target="_blank" rel="noopener">WhatsApp</a></div>
-    <p>© 2026 MAXY AI by PT. Linkdataku Solusi Indonesia. All Rights Reserved.</p>
-  </div>
-</footer>
+  <!-- TRUST -->
+  <section class="trust">
+    <div class="container">
+      <h2 class="rv">Disusun oleh tim MAXY AI</h2>
+      <p class="lead rv">Berkolaborasi bersama 100+ perusahaan, kampus, dan institusi</p>
+      <div class="awards rv">
+        <img src="media/award-holoniq-2026.webp" alt="HolonIQ 2026 Southeast Asia EdTech 50" width="360" height="360"
+          loading="lazy">
+        <img src="media/award-asocio-2026.webp"
+          alt="ASOCIO AI in Education Award 2026 untuk PT Linkdataku Solusi Indonesia" width="420" height="372"
+          loading="lazy">
+      </div>
+      <div class="logos">
+        <span class="logo-pill rv"><img src="media/partner-google-partner.webp" alt="Google Partner"
+            loading="lazy"></span>
+        <span class="logo-pill rv"><img src="media/partner-schneider-electric.webp" alt="Schneider Electric"
+            loading="lazy"></span>
+        <span class="logo-pill rv"><img src="media/partner-kawan-lama.webp" alt="Kawan Lama Group"
+            loading="lazy"></span>
+        <span class="logo-pill z rv"><img src="media/partner-triputra-group.png" alt="Triputra Group"
+            loading="lazy"></span>
+        <span class="logo-pill rv"><img src="media/partner-telkomsel-enterprise.webp" alt="Telkomsel Enterprise"
+            loading="lazy"></span>
+        <span class="logo-pill sq rv"><img src="media/partner-kemendagri.webp" alt="Kementerian Dalam Negeri"
+            loading="lazy"></span>
+        <span class="logo-pill w rv"><img src="media/partner-tzu-chi.webp" alt="Yayasan Buddha Tzu Chi Indonesia"
+            loading="lazy"></span>
+        <span class="logo-pill rv"><img src="media/partner-tata-sarana-mandiri.webp" alt="PT Tata Sarana Mandiri"
+            loading="lazy"></span>
+        <span class="logo-pill rv"><img src="media/partner-hidigi.webp" alt="HiDigi" loading="lazy"></span>
+        <span class="logo-pill sq rv"><img src="media/partner-lingotalk.webp" alt="Lingotalk" loading="lazy"></span>
+        <span class="logo-pill rv"><img src="media/partner-tess-international.webp" alt="TESS International"
+            loading="lazy"></span>
+        <span class="logo-pill rv"><img src="media/partner-tibco.webp" alt="TIBCO Software" loading="lazy"></span>
+        <span class="logo-pill z rv"><img src="media/partner-mitraautomation.webp" alt="PT Mitra Automation"
+            loading="lazy"></span>
+        <span class="logo-pill rv"><img src="media/partner-pakuwon.webp" alt="Pakuwon Group" loading="lazy"></span>
+        <span class="logo-pill rv"><img src="media/partner-mito.webp" alt="MITO" loading="lazy"></span>
+        <span class="logo-pill rv"><img src="media/partner-daai-tv.webp" alt="DAAI TV" loading="lazy"></span>
+        <span class="logo-pill w rv"><img src="media/partner-adira-drive.webp" alt="Adira Finance"
+            loading="lazy"></span>
+        <span class="logo-pill w rv"><img src="media/partner-anteraja-drive.webp" alt="Anteraja" loading="lazy"></span>
+        <span class="logo-pill w rv"><img src="media/partner-astari-niagara.webp" alt="Astari Niagara"
+            loading="lazy"></span>
+        <span class="logo-pill sq rv"><img src="media/partner-galva-technologies.webp" alt="Galva Technologies"
+            loading="lazy"></span>
+        <span class="logo-pill w rv"><img src="media/partner-tdr.webp" alt="TDR High Performance Technology"
+            loading="lazy"></span>
+        <span class="logo-pill w rv"><img src="media/partner-assa.webp" alt="ASSA" loading="lazy"></span>
+      </div>
+    </div>
+  </section>
 
-<div class="mbar"><a href="#unduh" class="btn btn-primary">Download Panduan Gratis <span aria-hidden="true">→</span></a></div>
+  <!-- FORM -->
+  <section class="final">
+    <div class="container">
+      <div class="final-box">
+        <div class="final-copy">
+          <img class="cover-img rv" src="media/ebook-cover.webp?v=3" width="600" height="849"
+            alt="Sampul panduan Klaim Pending = Cashflow Sekarat" loading="lazy" decoding="async">
+          <h2 class="rv">Saatnya klaim RS Anda cair lebih cepat.</h2>
+          <p class="rv">Isi data Anda dan download panduannya gratis sekarang.</p>
+        </div>
+        <div class="fcard rv" id="unduh">
+          <div class="fhead">
+            <div>
+              <span class="ftag">Panduan gratis</span>
+              <h2>Download panduannya sekarang</h2>
+              <p class="fsub">Pastikan email Anda aktif karena panduan akan dikirimkan ke email Anda.</p>
+            </div>
+          </div>
 
-<script>
-/* Scroll reveal, staggered per sibling group. */
-(function(){
-  var els = Array.prototype.slice.call(document.querySelectorAll('.rv'));
-  els.forEach(function(el){
-    var sibs = Array.prototype.filter.call(el.parentNode.children, function(c){ return els.indexOf(c) > -1; });
-    el.style.setProperty('--d', Math.min(sibs.indexOf(el) * 70, 350) + 'ms');
-  });
-  if (!('IntersectionObserver' in window)) { els.forEach(function(el){ el.classList.add('in'); }); return; }
-  var io = new IntersectionObserver(function(entries){
-    entries.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
-  els.forEach(function(el){ io.observe(el); });
-})();
-</script>
-<script>
-/* Lead form: kirim ke /api/ebook-lead (simpan data lead + notifikasi tim + kirim otomatis email PDF final dari info@maxy.academy).
-   Nama RS / klinik dikirim sebagai field "perusahaan". */
-window.MAXY_LEAD={
-  endpoint:'/api/ebook-lead',
-  page:'healthcare-ebook-klaim',
-  wa:'628113555855'
-};
-(function(){
-  var C=window.MAXY_LEAD;
-  var form=document.getElementById('lead-form'),card=form.closest('.fcard'),done=card.querySelector('.fdone'),err=form.querySelector('.err');
-  var mbar=document.querySelector('.mbar');
+          <form id="lead-form" novalidate onsubmit="return maxyLeadSubmit(event,this)">
+            <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"
+              style="position:absolute;left:-9999px;opacity:0">
+            <label>Nama lengkap<input required name="nama" autocomplete="name" placeholder="Nama Anda"
+                maxlength="120"></label>
+            <div class="row2">
+              <label>No. WhatsApp<input required type="tel" name="wa" inputmode="tel" autocomplete="tel"
+                  placeholder="08xx-xxxx-xxxx" maxlength="20"></label>
+              <label>Email<input required type="email" name="email" autocomplete="email"
+                  placeholder="nama@rumahsakit.co.id" maxlength="160"></label>
+            </div>
+            <label>Nama Rumah Sakit / Klinik<input required name="perusahaan" autocomplete="organization"
+                placeholder="RS / Klinik ..." maxlength="160"></label>
+            <p class="err" role="alert"></p>
+            <button class="btn btn-primary" type="submit">Download Panduan Gratis <span
+                aria-hidden="true">→</span></button>
+            <p class="form-note">Dengan mengisi form ini, Anda setuju dihubungi tim MAXY AI terkait panduan ini. <a
+                href="https://maxy.academy/privacy-policy" target="_blank" rel="noopener">Kebijakan Privasi</a></p>
+          </form>
 
-  /* Nomor WA: terima 08.., +62 8.., 62 8..; simpan sebagai 08... */
-  function normWa(s){var d=String(s).replace(/\D/g,'');if(d.indexOf('62')===0)d='0'+d.slice(2);else if(d.charAt(0)==='8')d='0'+d;return d}
-  var MSG={
-    nama:'Isi nama lengkap Anda.',
-    wa:'Isi nomor WhatsApp yang aktif, contoh 0812-3456-7890.',
-    email:'Isi alamat email yang valid, contoh nama@rumahsakit.co.id.',
-    perusahaan:'Isi nama rumah sakit atau klinik Anda.'
-  };
-  function check(el){
-    var v=String(el.value).trim(),ok=!!v;
-    if(ok&&el.name==='wa')ok=/^08\d{7,12}$/.test(normWa(v));
-    if(ok&&el.name==='email')ok=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
-    if(ok&&el.name==='nama')ok=v.length>=2;
-    el.setAttribute('aria-invalid',ok?'false':'true');
-    return ok;
-  }
-  form.addEventListener('input',function(e){if(e.target.getAttribute('aria-invalid')==='true'&&check(e.target)&&!form.querySelector('[aria-invalid=true]'))err.textContent=''});
+          <div class="fdone" hidden tabindex="-1" role="status">
+            <span class="done-ico" aria-hidden="true">✓</span>
+            <h2>Terima kasih<span data-nama></span>!</h2>
+            <p>Panduan PDF lengkap (versi vertikal &amp; horizontal) sudah kami kirim ke <b data-email></b>.</p>
+            <p class="form-note">Jika email belum masuk dalam beberapa menit, cek folder Spam atau Promosi.</p>
+            <p class="form-note">Ingin membahas proses klaim di RS / klinik Anda? <a data-wa
+                href="https://wa.me/628113555855" target="_blank" rel="noopener">Chat tim MAXY di WhatsApp</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-  window.maxyLeadSubmit=function(e){
-    e.preventDefault();
-    if(form.dataset.busy)return false;
-    var fd=new FormData(form);
-    if(fd.get('website'))return false;
-    var bad=null;
-    ['nama','wa','email','perusahaan'].forEach(function(k){var el=form.elements[k];if(!check(el)&&!bad)bad=el});
-    if(bad){err.textContent=MSG[bad.name];bad.focus();return false}
-    err.textContent='';
-    var val=function(k){return String(fd.get(k)||'').trim()};
-    var nama=val('nama'),rs=val('perusahaan'),btn=form.querySelector('button[type=submit]');
-    var origBtnText=btn.firstChild.nodeValue;
-    form.dataset.busy='1';btn.disabled=true;btn.firstChild.nodeValue='Mengirim panduan... ';
+  <footer>
+    <div class="container">
+      <img src="media/logo-maxyai-light.webp" width="900" height="285" alt="MAXY AI" loading="lazy">
+      <div class="fl"><a href="https://maxy.academy/privacy-policy" target="_blank" rel="noopener">Kebijakan
+          Privasi</a><a href="https://www.facebook.com/maxy.aicenter/" target="_blank" rel="noopener">Facebook</a><a
+          href="https://www.instagram.com/maxy.aicenter" target="_blank" rel="noopener">Instagram</a><a
+          href="https://wa.me/628113555855" target="_blank" rel="noopener">WhatsApp</a></div>
+      <p>© 2026 MAXY AI by PT. Linkdataku Solusi Indonesia. All Rights Reserved.</p>
+    </div>
+  </footer>
 
-    var show=function(){
-      var first=nama.split(/\s+/)[0];
-      done.querySelector('[data-nama]').textContent=first?', '+first:'';
-      var em=done.querySelector('[data-email]');if(em)em.textContent=val('email')||'email Anda';
-      var msg='Halo MAXY, saya '+nama+' dari '+rs+'. Saya sudah download panduan "Klaim Pending = Cashflow Sekarat" dan ingin berdiskusi lebih lanjut.';
-      done.querySelector('[data-wa]').href='https://wa.me/'+C.wa+'?text='+encodeURIComponent(msg);
-      form.hidden=true;done.hidden=false;
-      var fh=card.querySelector('.fhead');if(fh)fh.hidden=true;
-      if(mbar)mbar.hidden=true;
-      card.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});
-      done.focus({preventScroll:true});
-    };
-    var fail=function(msg){
-      delete form.dataset.busy;
-      btn.disabled=false;
-      btn.firstChild.nodeValue=origBtnText;
-      err.textContent=msg||'Gagal mengirim panduan. Silakan coba lagi beberapa saat lagi.';
-    };
+  <div class="mbar"><a href="#unduh" class="btn btn-primary">Download Panduan Gratis <span
+        aria-hidden="true">→</span></a></div>
 
-    var payload={
-      nama:nama,
-      wa:normWa(val('wa')),
-      email:val('email'),
-      perusahaan:rs,
-      halaman:C.page,
-      url:location.href,
-      referrer:document.referrer
-    };
-    var q=new URLSearchParams(location.search);
-    ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid','gclid'].forEach(function(k){if(q.get(k))payload[k]=q.get(k)});
-
-    var ctrl=typeof AbortController!=='undefined'?new AbortController():null;
-    var timer=ctrl?setTimeout(function(){ctrl.abort()},20000):null;
-    fetch(C.endpoint,{
-      method:'POST',
-      headers:{'Content-Type':'application/json'},
-      body:JSON.stringify(payload),
-      signal:ctrl?ctrl.signal:undefined
-    }).then(function(res){
-      return res.json().catch(function(){return {}}).then(function(data){
-        if(!res.ok||!data.success){
-          throw new Error(data.statusMessage||data.message||'Gagal mengirim panduan.');
-        }
-        if(window.fbq)fbq('track','Lead',{content_name:C.page,lead_type:'ebook'});
-        (window.dataLayer=window.dataLayer||[]).push({event:'lead',lead_type:'ebook',lead_page:C.page});
-        show();
+  <script>
+    /* Scroll reveal, staggered per sibling group. */
+    (function () {
+      var els = Array.prototype.slice.call(document.querySelectorAll('.rv'));
+      els.forEach(function (el) {
+        var sibs = Array.prototype.filter.call(el.parentNode.children, function (c) { return els.indexOf(c) > -1; });
+        el.style.setProperty('--d', Math.min(sibs.indexOf(el) * 70, 350) + 'ms');
       });
-    }).catch(function(ex){
-      fail(ex&&ex.name==='AbortError'?'Koneksi timeout. Silakan coba lagi atau hubungi kami via WhatsApp.':(ex&&ex.message));
-    }).finally(function(){
-      if(timer)clearTimeout(timer);
-    });
-    return false;
-  };
+      if (!('IntersectionObserver' in window)) { els.forEach(function (el) { el.classList.add('in'); }); return; }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+      els.forEach(function (el) { io.observe(el); });
+    })();
+  </script>
+  <script>
+    /* Lead form: kirim ke /api/ebook-lead (simpan data lead + notifikasi tim + kirim otomatis email PDF final dari info@maxy.academy).
+       Nama RS / klinik dikirim sebagai field "perusahaan". */
+    window.MAXY_LEAD = {
+      endpoint: '/api/ebook-lead',
+      page: 'healthcare-ebook-klaim',
+      wa: '628113555855'
+    };
+    (function () {
+      var C = window.MAXY_LEAD;
+      var form = document.getElementById('lead-form'), card = form.closest('.fcard'), done = card.querySelector('.fdone'), err = form.querySelector('.err');
+      var mbar = document.querySelector('.mbar');
 
-  /* Mobile sticky bar: sembunyikan saat form terlihat di layar. */
-  if(mbar&&'IntersectionObserver' in window){
-    new IntersectionObserver(function(en){mbar.classList.toggle('off',en[0].isIntersecting)},{threshold:.25}).observe(card);
-  }
-})();
-</script>
+      /* Nomor WA: terima 08.., +62 8.., 62 8..; simpan sebagai 08... */
+      function normWa(s) { var d = String(s).replace(/\D/g, ''); if (d.indexOf('62') === 0) d = '0' + d.slice(2); else if (d.charAt(0) === '8') d = '0' + d; return d }
+      var MSG = {
+        nama: 'Isi nama lengkap Anda.',
+        wa: 'Isi nomor WhatsApp yang aktif, contoh 0812-3456-7890.',
+        email: 'Isi alamat email yang valid, contoh nama@rumahsakit.co.id.',
+        perusahaan: 'Isi nama rumah sakit atau klinik Anda.'
+      };
+      function check(el) {
+        var v = String(el.value).trim(), ok = !!v;
+        if (ok && el.name === 'wa') ok = /^08\d{7,12}$/.test(normWa(v));
+        if (ok && el.name === 'email') ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+        if (ok && el.name === 'nama') ok = v.length >= 2;
+        el.setAttribute('aria-invalid', ok ? 'false' : 'true');
+        return ok;
+      }
+      form.addEventListener('input', function (e) { if (e.target.getAttribute('aria-invalid') === 'true' && check(e.target) && !form.querySelector('[aria-invalid=true]')) err.textContent = '' });
+
+      window.maxyLeadSubmit = function (e) {
+        e.preventDefault();
+        if (form.dataset.busy) return false;
+        var fd = new FormData(form);
+        if (fd.get('website')) return false;
+        var bad = null;
+        ['nama', 'wa', 'email', 'perusahaan'].forEach(function (k) { var el = form.elements[k]; if (!check(el) && !bad) bad = el });
+        if (bad) { err.textContent = MSG[bad.name]; bad.focus(); return false }
+        err.textContent = '';
+        var val = function (k) { return String(fd.get(k) || '').trim() };
+        var nama = val('nama'), rs = val('perusahaan'), btn = form.querySelector('button[type=submit]');
+        var origBtnText = btn.firstChild.nodeValue;
+        form.dataset.busy = '1'; btn.disabled = true; btn.firstChild.nodeValue = 'Mengirim panduan... ';
+
+        var show = function () {
+          var first = nama.split(/\s+/)[0];
+          done.querySelector('[data-nama]').textContent = first ? ', ' + first : '';
+          var em = done.querySelector('[data-email]'); if (em) em.textContent = val('email') || 'email Anda';
+          var msg = 'Halo MAXY, saya ' + nama + ' dari ' + rs + '. Saya sudah download panduan "Klaim Pending = Cashflow Sekarat" dan ingin berdiskusi lebih lanjut.';
+          done.querySelector('[data-wa]').href = 'https://wa.me/' + C.wa + '?text=' + encodeURIComponent(msg);
+          form.hidden = true; done.hidden = false;
+          var fh = card.querySelector('.fhead'); if (fh) fh.hidden = true;
+          if (mbar) mbar.hidden = true;
+          card.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+          done.focus({ preventScroll: true });
+        };
+        var fail = function (msg) {
+          delete form.dataset.busy;
+          btn.disabled = false;
+          btn.firstChild.nodeValue = origBtnText;
+          err.textContent = msg || 'Gagal mengirim panduan. Silakan coba lagi beberapa saat lagi.';
+        };
+
+        var payload = {
+          nama: nama,
+          wa: normWa(val('wa')),
+          email: val('email'),
+          perusahaan: rs,
+          halaman: C.page,
+          url: location.href,
+          referrer: document.referrer
+        };
+        var q = new URLSearchParams(location.search);
+        ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid', 'gclid'].forEach(function (k) { if (q.get(k)) payload[k] = q.get(k) });
+
+        var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        var timer = ctrl ? setTimeout(function () { ctrl.abort() }, 20000) : null;
+        fetch(C.endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+          signal: ctrl ? ctrl.signal : undefined
+        }).then(function (res) {
+          return res.json().catch(function () { return {} }).then(function (data) {
+            if (!res.ok || !data.success) {
+              throw new Error(data.statusMessage || data.message || 'Gagal mengirim panduan.');
+            }
+            if (window.fbq) fbq('track', 'Lead', { content_name: C.page, lead_type: 'ebook' });
+            (window.dataLayer = window.dataLayer || []).push({ event: 'lead', lead_type: 'ebook', lead_page: C.page });
+            show();
+          });
+        }).catch(function (ex) {
+          fail(ex && ex.name === 'AbortError' ? 'Koneksi timeout. Silakan coba lagi atau hubungi kami via WhatsApp.' : (ex && ex.message));
+        }).finally(function () {
+          if (timer) clearTimeout(timer);
+        });
+        return false;
+      };
+
+      /* Mobile sticky bar: sembunyikan saat form terlihat di layar. */
+      if (mbar && 'IntersectionObserver' in window) {
+        new IntersectionObserver(function (en) { mbar.classList.toggle('off', en[0].isIntersecting) }, { threshold: .25 }).observe(card);
+      }
+    })();
+  </script>
 </body>
+
 </html>

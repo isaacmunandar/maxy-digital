@@ -4,10 +4,14 @@ import path from 'node:path';
 import nodemailer from 'nodemailer';
 import { getDb, initLeadsDb } from '~~/server/utils/db';
 
-const DEFAULT_DOWNLOAD_URL =
+const DEFAULT_PORTRAIT_URL =
   'https://www.maxy.asia/maxy-ai/media/ebook-klaim-pending-cashflow-sekarat.pdf';
-const PDF_FILENAME = 'Klaim-Pending-Cashflow-Sekarat-MAXY-AI.pdf';
-const ASSET_KEY = 'ebook-klaim-pending-cashflow-sekarat.pdf';
+const DEFAULT_LANDSCAPE_URL =
+  'https://www.maxy.asia/maxy-ai/media/ebook-klaim-pending-cashflow-sekarat-landscape.pdf';
+const PORTRAIT_FILENAME = 'Klaim-Pending-Cashflow-Sekarat-Vertikal-MAXY-AI.pdf';
+const LANDSCAPE_FILENAME = 'Klaim-Pending-Cashflow-Sekarat-Horizontal-MAXY-AI.pdf';
+const PORTRAIT_ASSET_KEY = 'ebook-klaim-pending-cashflow-sekarat.pdf';
+const LANDSCAPE_ASSET_KEY = 'ebook-klaim-pending-cashflow-sekarat-landscape.pdf';
 const WHATSAPP_URL =
   'https://wa.me/628113555855?text=Halo%20MAXY%2C%20saya%20sudah%20menerima%20panduan%20%22Klaim%20Pending%20%3D%20Cashflow%20Sekarat%22%20dan%20ingin%20berdiskusi%20lebih%20lanjut.';
 
@@ -119,12 +123,12 @@ function validateAndNormalizeLead(body: Record<string, unknown>): NormalizedLead
 }
 
 /**
- * Load the final PDF attachment using Nitro server storage first, then local public/,
+ * Load a PDF attachment using Nitro server storage first, then local public/,
  * then remote fallback so attachment delivery still succeeds across environments.
  */
-async function loadPdfBuffer(downloadUrl: string): Promise<Buffer | null> {
+async function loadPdfBuffer(assetKey: string, downloadUrl: string): Promise<Buffer | null> {
   try {
-    const raw = await useStorage('assets:server').getItemRaw(ASSET_KEY);
+    const raw = await useStorage('assets:server').getItemRaw(assetKey);
     if (raw) {
       if (Buffer.isBuffer(raw)) return raw;
       if (raw instanceof ArrayBuffer) return Buffer.from(raw);
@@ -134,14 +138,14 @@ async function loadPdfBuffer(downloadUrl: string): Promise<Buffer | null> {
       if (typeof raw === 'string') return Buffer.from(raw, 'binary');
     }
   } catch (err) {
-    console.warn('[ebook-lead] Failed reading PDF from assets:server:', err);
+    console.warn(`[ebook-lead] Failed reading PDF (${assetKey}) from assets:server:`, err);
   }
 
   try {
-    const publicPath = path.resolve(process.cwd(), 'public/maxy-ai/media', ASSET_KEY);
+    const publicPath = path.resolve(process.cwd(), 'public/maxy-ai/media', assetKey);
     return await fs.promises.readFile(publicPath);
   } catch (err) {
-    console.warn('[ebook-lead] Failed reading PDF from public/maxy-ai/media:', err);
+    console.warn(`[ebook-lead] Failed reading PDF (${assetKey}) from public/maxy-ai/media:`, err);
   }
 
   try {
@@ -153,19 +157,28 @@ async function loadPdfBuffer(downloadUrl: string): Promise<Buffer | null> {
       return Buffer.from(await res.arrayBuffer());
     }
   } catch (err) {
-    console.warn('[ebook-lead] Failed fetching fallback PDF URL:', err);
+    console.warn(`[ebook-lead] Failed fetching fallback PDF URL (${downloadUrl}):`, err);
   }
 
   return null;
 }
 
-function buildCustomerHtml(lead: NormalizedLead, downloadUrl: string, hasAttachment: boolean): string {
+function buildCustomerHtml(
+  lead: NormalizedLead,
+  portraitUrl: string,
+  landscapeUrl: string,
+  attachedCount: number
+): string {
   const safeName = escapeHtml(lead.nama);
   const safeOrg = escapeHtml(lead.perusahaan);
-  const safeUrl = escapeHtml(downloadUrl);
-  const attachmentNote = hasAttachment
-    ? 'File PDF lengkap (37 halaman) sudah <strong>terlampir langsung pada email ini</strong>, atau Anda juga bisa mengunduhnya melalui tombol di bawah:'
-    : 'Anda dapat langsung mengunduh file PDF lengkap (37 halaman) melalui tombol di bawah ini:';
+  const safePortraitUrl = escapeHtml(portraitUrl);
+  const safeLandscapeUrl = escapeHtml(landscapeUrl);
+  const attachmentNote =
+    attachedCount === 2
+      ? 'Kedua versi PDF lengkap (37 halaman — <strong>Vertikal untuk HP</strong> &amp; <strong>Horizontal untuk Laptop/Desktop</strong>) sudah <strong>terlampir langsung pada email ini</strong>, atau dapat Anda unduh melalui tombol di bawah:'
+      : attachedCount === 1
+        ? 'File PDF panduan lengkap (37 halaman) sudah terlampir pada email ini, dan kedua versi (Vertikal &amp; Horizontal) dapat Anda unduh melalui tombol di bawah:'
+        : 'Anda dapat langsung mengunduh kedua versi file PDF lengkap (37 halaman — Vertikal &amp; Horizontal) melalui tombol di bawah ini:';
 
   return `<!DOCTYPE html>
 <html lang="id">
@@ -185,15 +198,19 @@ function buildCustomerHtml(lead: NormalizedLead, downloadUrl: string, hasAttachm
               <p style="margin:0 0 16px;">Halo <strong>${safeName}</strong> (${safeOrg}),</p>
               <p style="margin:0 0 16px;">Terima kasih telah mengunduh panduan <strong>&ldquo;Klaim Pending = Cashflow Sekarat&rdquo;</strong> dari tim MAXY AI.</p>
               <p style="margin:0 0 24px;">${attachmentNote}</p>
-              <table border="0" cellspacing="0" cellpadding="0" style="margin:0 0 24px;">
+              <table border="0" cellspacing="0" cellpadding="0" style="margin:0 0 20px;">
                 <tr>
-                  <td style="border-radius:999px;background-color:#fbb041;">
-                    <a href="${safeUrl}" target="_blank" style="display:inline-block;padding:14px 28px;color:#232e64;font-size:15px;font-weight:700;text-decoration:none;border-radius:999px;">Download Panduan (PDF) &rarr;</a>
+                  <td style="padding:0 10px 10px 0;">
+                    <a href="${safePortraitUrl}" target="_blank" style="display:inline-block;padding:13px 22px;background-color:#fbb041;color:#232e64;font-size:14px;font-weight:700;text-decoration:none;border-radius:999px;">Download Versi Vertikal / HP (PDF) &rarr;</a>
+                  </td>
+                  <td style="padding:0 0 10px 0;">
+                    <a href="${safeLandscapeUrl}" target="_blank" style="display:inline-block;padding:13px 22px;background-color:#232e64;color:#ffffff;font-size:14px;font-weight:700;text-decoration:none;border-radius:999px;">Download Versi Horizontal / Laptop (PDF) &rarr;</a>
                   </td>
                 </tr>
               </table>
-              <p style="margin:0 0 8px;font-size:14px;color:#4b5563;">Jika link tombol di atas tidak dapat diklik, salin URL berikut ke browser Anda:</p>
-              <p style="margin:0 0 24px;font-size:13px;word-break:break-all;color:#232e64;"><a href="${safeUrl}" style="color:#232e64;">${safeUrl}</a></p>
+              <p style="margin:0 0 6px;font-size:13px;color:#4b5563;">Jika tombol di atas tidak dapat diklik, gunakan link berikut:</p>
+              <p style="margin:0 0 6px;font-size:12px;word-break:break-all;color:#232e64;"><strong>Vertikal (HP):</strong> <a href="${safePortraitUrl}" style="color:#232e64;">${safePortraitUrl}</a></p>
+              <p style="margin:0 0 24px;font-size:12px;word-break:break-all;color:#232e64;"><strong>Horizontal (Laptop):</strong> <a href="${safeLandscapeUrl}" style="color:#232e64;">${safeLandscapeUrl}</a></p>
               <div style="background-color:#f5f7f9;border-left:4px solid #232e64;padding:16px 20px;border-radius:0 10px 10px 0;">
                 <p style="margin:0 0 8px;font-size:14px;color:#1a1a1a;"><strong>Ingin berdiskusi mengenai alur klaim di ${safeOrg}?</strong></p>
                 <p style="margin:0;font-size:14px;color:#4b5563;">Balas email ini langsung ke <a href="mailto:info@maxy.academy" style="color:#232e64;font-weight:700;">info@maxy.academy</a> atau <a href="${WHATSAPP_URL}" style="color:#232e64;font-weight:700;">chat tim MAXY di WhatsApp</a>.</p>
@@ -340,7 +357,8 @@ export default defineEventHandler(async (event) => {
 
   const smtpFrom = process.env.SMTP_FROM || `MAXY AI <${smtpUser}>`;
   const notifyTo = process.env.LEAD_NOTIFY_EMAIL || smtpUser;
-  const downloadUrl = process.env.EBOOK_DOWNLOAD_URL || DEFAULT_DOWNLOAD_URL;
+  const portraitUrl = process.env.EBOOK_DOWNLOAD_URL || DEFAULT_PORTRAIT_URL;
+  const landscapeUrl = process.env.EBOOK_LANDSCAPE_DOWNLOAD_URL || DEFAULT_LANDSCAPE_URL;
   const leadId = crypto.randomUUID();
   const createdAtWib = new Date().toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' });
 
@@ -354,9 +372,28 @@ export default defineEventHandler(async (event) => {
     socketTimeout: 20000,
   });
 
-  const pdfBuffer = await loadPdfBuffer(downloadUrl);
-  if (!pdfBuffer) {
-    console.warn('[ebook-lead] PDF buffer unavailable; sending download link without attachment.');
+  const [portraitBuf, landscapeBuf] = await Promise.all([
+    loadPdfBuffer(PORTRAIT_ASSET_KEY, portraitUrl),
+    loadPdfBuffer(LANDSCAPE_ASSET_KEY, landscapeUrl),
+  ]);
+
+  const attachments: Array<{ filename: string; content: Buffer; contentType: string }> = [];
+  if (portraitBuf) {
+    attachments.push({
+      filename: PORTRAIT_FILENAME,
+      content: portraitBuf,
+      contentType: 'application/pdf',
+    });
+  }
+  if (landscapeBuf) {
+    attachments.push({
+      filename: LANDSCAPE_FILENAME,
+      content: landscapeBuf,
+      contentType: 'application/pdf',
+    });
+  }
+  if (attachments.length < 2) {
+    console.warn(`[ebook-lead] Only ${attachments.length}/2 PDF attachment(s) loaded; sending download links.`);
   }
 
   let emailSent = false;
@@ -372,28 +409,19 @@ export default defineEventHandler(async (event) => {
         `Halo ${lead.nama} (${lead.perusahaan}),`,
         '',
         'Terima kasih telah mengunduh panduan "Klaim Pending = Cashflow Sekarat" dari MAXY AI.',
-        pdfBuffer
-          ? 'File PDF lengkap (37 halaman) sudah terlampir pada email ini, atau dapat Anda unduh di:'
-          : 'Silakan unduh file PDF lengkap (37 halaman) melalui link berikut:',
-        downloadUrl,
+        attachments.length === 2
+          ? 'Kedua versi PDF lengkap (37 halaman — Vertikal/HP & Horizontal/Laptop) sudah terlampir pada email ini, atau dapat Anda unduh di:'
+          : 'Silakan unduh kedua versi PDF lengkap (37 halaman) melalui link berikut:',
+        `- Versi Vertikal (HP): ${portraitUrl}`,
+        `- Versi Horizontal (Laptop): ${landscapeUrl}`,
         '',
         `Ingin membahas proses klaim di ${lead.perusahaan}? Balas email ini atau hubungi WhatsApp kami: ${WHATSAPP_URL}`,
         '',
         'Salam,',
         'Tim MAXY AI',
       ].join('\n'),
-      html: buildCustomerHtml(lead, downloadUrl, Boolean(pdfBuffer)),
-      ...(pdfBuffer
-        ? {
-            attachments: [
-              {
-                filename: PDF_FILENAME,
-                content: pdfBuffer,
-                contentType: 'application/pdf',
-              },
-            ],
-          }
-        : {}),
+      html: buildCustomerHtml(lead, portraitUrl, landscapeUrl, attachments.length),
+      ...(attachments.length > 0 ? { attachments } : {}),
     });
     emailSent = true;
   } catch (err: unknown) {
