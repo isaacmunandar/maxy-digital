@@ -200,3 +200,30 @@ async function seedInitialPosts(db: ReturnType<typeof createClient>) {
     });
   }
 }
+
+export async function initLeadsDb() {
+  const db = getDb();
+
+  await db.execute(`
+    CREATE TABLE IF NOT EXISTS ebook_leads (
+      id TEXT PRIMARY KEY,
+      nama TEXT NOT NULL,
+      wa TEXT NOT NULL,
+      email TEXT NOT NULL,
+      perusahaan TEXT NOT NULL,
+      halaman TEXT NOT NULL DEFAULT 'healthcare-ebook-klaim',
+      url TEXT,
+      referrer TEXT,
+      utm_source TEXT,
+      utm_medium TEXT,
+      utm_campaign TEXT,
+      utm_content TEXT,
+      utm_term TEXT,
+      fbclid TEXT,
+      gclid TEXT,
+      email_sent INTEGER NOT NULL DEFAULT 0,
+      email_error TEXT,
+      created_at TEXT DEFAULT (datetime('now'))
+    );
+  `);
+}

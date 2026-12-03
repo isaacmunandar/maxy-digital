@@ -418,7 +418,7 @@ src="https://www.facebook.com/tr?id=1254121909109146&ev=PageView&noscript=1"
         <div class="fdone" hidden tabindex="-1" role="status">
           <span class="done-ico" aria-hidden="true">✓</span>
           <h2>Terima kasih<span data-nama></span>!</h2>
-          <p>Link download panduan sudah kami kirim ke <b data-email></b>.</p>
+          <p>Panduan PDF lengkap sudah kami kirim ke <b data-email></b>.</p>
           <p class="form-note">Jika email belum masuk dalam beberapa menit, cek folder Spam atau Promosi.</p>
           <p class="form-note">Ingin membahas proses klaim di RS / klinik Anda? <a data-wa href="https://wa.me/628113555855" target="_blank" rel="noopener">Chat tim MAXY di WhatsApp</a></p>
         </div>
@@ -453,12 +453,10 @@ src="https://www.facebook.com/tr?id=1254121909109146&ev=PageView&noscript=1"
 })();
 </script>
 <script>
-/* Lead form: simpan ke Google Sheet (google-apps-script-leads.gs), lalu tampilkan konfirmasi bahwa link panduan dikirim ke email.
-   Nama RS / klinik dikirim sebagai field "perusahaan" supaya masuk ke kolom Perusahaan di sheet yang sama.
-   Link PDF tidak ada di halaman ini. Email berisi link panduan dikirim oleh otomasi tim IT klien dari data di Sheet,
-   bukan oleh halaman ini atau Apps Script. PDF final: media/ebook-klaim-pending-cashflow-sekarat.pdf */
+/* Lead form: kirim ke /api/ebook-lead (simpan data lead + notifikasi tim + kirim otomatis email PDF final dari info@maxy.academy).
+   Nama RS / klinik dikirim sebagai field "perusahaan". */
 window.MAXY_LEAD={
-  sheetUrl:'https://script.google.com/macros/s/AKfycbzndl7pS5SpYlnAWNeTWcMLMtIoezsJJb6aNZZIDA-jn61VXbJWIGi50Lfa6WQbb402/exec',
+  endpoint:'/api/ebook-lead',
   page:'healthcare-ebook-klaim',
   wa:'628113555855'
 };
@@ -496,13 +494,10 @@ window.MAXY_LEAD={
     err.textContent='';
     var val=function(k){return String(fd.get(k)||'').trim()};
     var nama=val('nama'),rs=val('perusahaan'),btn=form.querySelector('button[type=submit]');
-    form.dataset.busy='1';btn.disabled=true;btn.firstChild.nodeValue='Menyiapkan panduan... ';
+    var origBtnText=btn.firstChild.nodeValue;
+    form.dataset.busy='1';btn.disabled=true;btn.firstChild.nodeValue='Mengirim panduan... ';
 
-    if(window.fbq)fbq('track','Lead',{content_name:C.page,lead_type:'ebook'});
-    (window.dataLayer=window.dataLayer||[]).push({event:'lead',lead_type:'ebook',lead_page:C.page});
-
-    var shown=false,show=function(){
-      if(shown)return;shown=true;
+    var show=function(){
       var first=nama.split(/\s+/)[0];
       done.querySelector('[data-nama]').textContent=first?', '+first:'';
       var em=done.querySelector('[data-email]');if(em)em.textContent=val('email')||'email Anda';
@@ -514,19 +509,46 @@ window.MAXY_LEAD={
       card.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});
       done.focus({preventScroll:true});
     };
-    if(!C.sheetUrl){show();return false}
-    var body=new URLSearchParams();
-    body.append('nama',nama);
-    body.append('wa',normWa(val('wa')));
-    body.append('email',val('email'));
-    body.append('perusahaan',rs);
-    body.append('halaman',C.page);
-    body.append('url',location.href);
-    body.append('referrer',document.referrer);
+    var fail=function(msg){
+      delete form.dataset.busy;
+      btn.disabled=false;
+      btn.firstChild.nodeValue=origBtnText;
+      err.textContent=msg||'Gagal mengirim panduan. Silakan coba lagi beberapa saat lagi.';
+    };
+
+    var payload={
+      nama:nama,
+      wa:normWa(val('wa')),
+      email:val('email'),
+      perusahaan:rs,
+      halaman:C.page,
+      url:location.href,
+      referrer:document.referrer
+    };
     var q=new URLSearchParams(location.search);
-    ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid','gclid'].forEach(function(k){if(q.get(k))body.append(k,q.get(k))});
-    try{fetch(C.sheetUrl,{method:'POST',mode:'no-cors',body:body,keepalive:true}).then(show,show)}catch(x){show()}
-    setTimeout(show,2500);
+    ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid','gclid'].forEach(function(k){if(q.get(k))payload[k]=q.get(k)});
+
+    var ctrl=typeof AbortController!=='undefined'?new AbortController():null;
+    var timer=ctrl?setTimeout(function(){ctrl.abort()},20000):null;
+    fetch(C.endpoint,{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(payload),
+      signal:ctrl?ctrl.signal:undefined
+    }).then(function(res){
+      return res.json().catch(function(){return {}}).then(function(data){
+        if(!res.ok||!data.success){
+          throw new Error(data.statusMessage||data.message||'Gagal mengirim panduan.');
+        }
+        if(window.fbq)fbq('track','Lead',{content_name:C.page,lead_type:'ebook'});
+        (window.dataLayer=window.dataLayer||[]).push({event:'lead',lead_type:'ebook',lead_page:C.page});
+        show();
+      });
+    }).catch(function(ex){
+      fail(ex&&ex.name==='AbortError'?'Koneksi timeout. Silakan coba lagi atau hubungi kami via WhatsApp.':(ex&&ex.message));
+    }).finally(function(){
+      if(timer)clearTimeout(timer);
+    });
     return false;
   };
 
