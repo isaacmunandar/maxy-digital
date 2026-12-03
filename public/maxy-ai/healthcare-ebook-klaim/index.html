@@ -263,13 +263,7 @@ fbq('track', 'PageView');
 src="https://www.facebook.com/tr?id=1254121909109146&ev=PageView&noscript=1"
 /></noscript>
 <!-- End Meta Pixel Code -->
-<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-5J2WGGN3');</script>
-<!-- End Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5J2WGGN3"></script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=AW-16653050746"></script>
 <script>
@@ -493,12 +487,12 @@ window.MAXY_LEAD={
 
   window.maxyLeadSubmit=function(e){
     e.preventDefault();
-    if(form.dataset.busy){e.stopPropagation();return false;}
+    if(form.dataset.busy)return false;
     var fd=new FormData(form);
-    if(fd.get('website')){e.stopPropagation();return false;}
+    if(fd.get('website'))return false;
     var bad=null;
     ['nama','wa','email','perusahaan'].forEach(function(k){var el=form.elements[k];if(!check(el)&&!bad)bad=el});
-    if(bad){e.stopPropagation();err.textContent=MSG[bad.name];bad.focus();return false}
+    if(bad){err.textContent=MSG[bad.name];bad.focus();return false}
     err.textContent='';
     var val=function(k){return String(fd.get(k)||'').trim()};
     var nama=val('nama'),rs=val('perusahaan'),btn=form.querySelector('button[type=submit]');
