@@ -462,7 +462,6 @@ src="https://www.facebook.com/tr?id=1254121909109146&ev=PageView&noscript=1"
       <p class="sub rise" style="--d:350">Tim MAXY datang ke pabrik Anda selama satu hari, mengamati alur dokumen dan data, lalu memilah mana yang cocok diautomasi, dibantu AI, atau tetap manual.</p>
       <div class="hero-ctas rise" style="--d:400">
         <a href="#konsultasi" class="btn btn-primary">Hubungi Kami <span aria-hidden="true">→</span></a>
-        <a href="https://wa.me/628113555855?text=Halo%20MAXY%2C%20saya%20tertarik%20dengan%20AI%20Transformation%20Assessment%20untuk%20pabrik%20kami." class="btn btn-white" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-1.5-.7-2.2-1.4-.6-.5-1-1.2-1.2-1.6-.1-.2 0-.4.1-.5l.4-.5.3-.5v-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s1 2.6 1.1 2.7c.1.2 1.9 2.9 4.6 4 .6.3 1.1.4 1.5.6.6.2 1.2.2 1.6.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.4z"/></svg>Chat via WhatsApp</a>
       </div>
       <ul class="checks rise" style="--d:450">
         <li>On-site 1 hari penuh</li><li>Diskusi langsung dengan AI expert</li><li>AI Opportunity Matrix lengkap</li><li>Data rahasia, 100% milik perusahaan</li><li>Pemetaan proses procurement, gudang, dan produksi</li>
@@ -724,8 +723,6 @@ src="https://www.facebook.com/tr?id=1254121909109146&ev=PageView&noscript=1"
         </div>
         <label>Proses yang paling ingin Anda percepat (opsional)<textarea name="proses" placeholder="mis. pencocokan PO, rekap inspeksi, follow-up vendor"></textarea></label>
         <button class="btn btn-primary" type="submit">Hubungi Kami <span aria-hidden="true">→</span></button>
-        <div class="or">atau</div>
-        <a class="btn btn-wa" href="https://wa.me/628113555855?text=Halo%20MAXY%2C%20saya%20tertarik%20dengan%20AI%20Transformation%20Assessment%20untuk%20pabrik%20kami." target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-1.5-.7-2.2-1.4-.6-.5-1-1.2-1.2-1.6-.1-.2 0-.4.1-.5l.4-.5.3-.5v-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s1 2.6 1.1 2.7c.1.2 1.9 2.9 4.6 4 .6.3 1.1.4 1.5.6.6.2 1.2.2 1.6.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.4z"/></svg>Chat via WhatsApp</a>
         <p class="form-note">Data Anda hanya dipakai untuk menghubungi Anda terkait layanan ini.</p>
       </form>
       </div>
@@ -836,7 +833,7 @@ src="https://www.facebook.com/tr?id=1254121909109146&ev=PageView&noscript=1"
 })();
 </script>
 <script>
-/* Form: simpan ke Google Sheet, lalu buka WhatsApp. Isi sheetUrl dengan URL Web App Apps Script (lihat google-apps-script-leads.gs). Kosong = langsung ke WhatsApp saja. */
+/* Form: simpan ke Google Sheet lalu tampilkan konfirmasi terima kasih di halaman. */
 window.MAXY_LEAD={sheetUrl:'https://script.google.com/macros/s/AKfycbzndl7pS5SpYlnAWNeTWcMLMtIoezsJJb6aNZZIDA-jn61VXbJWIGi50Lfa6WQbb402/exec',page:'manufaktur',segment:'pabrik kami',wa:'628113555855'};
 (function(){
   var C=window.MAXY_LEAD;
@@ -845,16 +842,25 @@ window.MAXY_LEAD={sheetUrl:'https://script.google.com/macros/s/AKfycbzndl7pS5SpY
     if(form.dataset.busy)return false;
     var fd=new FormData(form);
     if(fd.get('website'))return false;
-    var v=function(k){return String(fd.get(k)||'').trim()};
     var note=form.querySelector('.form-note'),btn=form.querySelector('button[type=submit]');
-    var msg='Halo MAXY, saya '+v('nama')+(v('jabatan')?' ('+v('jabatan')+')':'')+' dari '+v('perusahaan')+'. Saya tertarik dengan AI Transformation Assessment untuk '+C.segment+'.'+(v('proses')?' Proses yang ingin dipercepat: '+v('proses')+'.':'');
-    var url='https://wa.me/'+C.wa+'?text='+encodeURIComponent(msg);
+    var origBtnHtml=btn?btn.innerHTML:'';
     form.dataset.busy='1';
     if(window.fbq)fbq('track','Lead',{content_name:C.page,lead_type:'form'});
-    if(btn)btn.disabled=true;
-    if(note)note.textContent='Data tersimpan. Membuka WhatsApp...';
-    var done=false,go=function(){if(!done){done=true;window.location.href=url}};
-    if(!C.sheetUrl){go();return false}
+    if(btn){btn.disabled=true;btn.textContent='Mengirim data...';}
+    if(note){note.style.color='';note.style.fontWeight='';note.textContent='Mengirim data Anda...';}
+    var done=false,finish=function(){
+      if(done)return;
+      done=true;
+      form.reset();
+      delete form.dataset.busy;
+      if(btn){btn.disabled=false;btn.innerHTML=origBtnHtml;}
+      if(note){
+        note.style.color='#15803d';
+        note.style.fontWeight='700';
+        note.textContent='Terima kasih! Data Anda sudah kami terima. Tim MAXY akan menghubungi Anda dalam 1 hari kerja.';
+      }
+    };
+    if(!C.sheetUrl){finish();return false}
     var body=new URLSearchParams();
     fd.forEach(function(val,k){if(k!=='website')body.append(k,val)});
     body.append('halaman',C.page);
@@ -862,21 +868,13 @@ window.MAXY_LEAD={sheetUrl:'https://script.google.com/macros/s/AKfycbzndl7pS5SpY
     body.append('referrer',document.referrer);
     var q=new URLSearchParams(location.search);
     ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid','gclid'].forEach(function(k){if(q.get(k))body.append(k,q.get(k))});
-    try{fetch(C.sheetUrl,{method:'POST',mode:'no-cors',body:body,keepalive:true}).then(go,go)}catch(x){go()}
-    setTimeout(go,2500);
+    try{fetch(C.sheetUrl,{method:'POST',mode:'no-cors',body:body,keepalive:true}).then(finish,finish)}catch(x){finish()}
+    setTimeout(finish,2500);
     return false;
   };
   document.addEventListener('click',function(ev){
     var a=ev.target.closest&&ev.target.closest('a[href*="wa.me"]');
     if(a&&window.fbq)fbq('track','Lead',{content_name:C.page,lead_type:'whatsapp'});
-  });
-  window.addEventListener('pageshow',function(ev){
-    if(!ev.persisted)return;
-    document.querySelectorAll('form[data-busy]').forEach(function(f){
-      delete f.dataset.busy;
-      var b=f.querySelector('button[type=submit]');if(b)b.disabled=false;
-      var n=f.querySelector('.form-note');if(n)n.textContent='Data Anda hanya dipakai untuk menghubungi Anda terkait layanan ini.';
-    });
   });
 })();
 </script>
