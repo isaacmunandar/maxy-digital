@@ -66,6 +66,14 @@
       "destination": "/maxy-ai/ai-assessment-v2/index.html"
     },
     {
+      "source": "/maxy-ai/healthcare-ebook-klaim",
+      "destination": "/maxy-ai/healthcare-ebook-klaim/index.html"
+    },
+    {
+      "source": "/maxy-ai/healthcare-ebook-klaim/",
+      "destination": "/maxy-ai/healthcare-ebook-klaim/index.html"
+    },
+    {
       "source": "/maxy-ai/:subpage/media/:match*",
       "destination": "/maxy-ai/media/:match*"
     },
