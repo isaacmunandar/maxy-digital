@@ -91,15 +91,15 @@
     },
     {
       "source": "/customer-reach",
-      "destination": "https://maxy-customer-reach.vercel.app/customer-reach"
+      "destination": "https://maxy-customer-reach-prod.vercel.app/customer-reach"
     },
     {
       "source": "/customer-reach/",
-      "destination": "https://maxy-customer-reach.vercel.app/customer-reach"
+      "destination": "https://maxy-customer-reach-prod.vercel.app/customer-reach"
     },
     {
       "source": "/customer-reach/:match*",
-      "destination": "https://maxy-customer-reach.vercel.app/customer-reach/:match*"
+      "destination": "https://maxy-customer-reach-prod.vercel.app/customer-reach/:match*"
     }
   ]
 }
