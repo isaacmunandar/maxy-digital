@@ -78,6 +78,14 @@
       "destination": "/maxy-ai/media/:match*"
     },
     {
+      "source": "/folglobal",
+      "destination": "/folglobal/index.html"
+    },
+    {
+      "source": "/folglobal/",
+      "destination": "/folglobal/index.html"
+    },
+    {
       "source": "/SMESG2027",
       "destination": "https://maxy-jababeka-nine.vercel.app/SMESG2027"
     },
